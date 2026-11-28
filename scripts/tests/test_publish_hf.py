@@ -550,3 +550,51 @@ class TestPublishedControlNumbers:
         self._patch(monkeypatch, LocalEntryNotFoundError("429"))
         with pytest.raises(LocalEntryNotFoundError):
             pth.published_control_numbers("x/y", None)
+
+
+# --- retry around the HuggingFace commit ---------------------------------
+
+class _Resp:
+    def __init__(self, status):
+        self.status_code = status
+
+
+class _HTTPErr(Exception):
+    def __init__(self, status):
+        super().__init__(f"HTTP {status}")
+        self.response = _Resp(status)
+
+
+class _Api:
+    def __init__(self, errors):
+        self.errors = list(errors)
+        self.calls = 0
+
+    def create_commit(self, **kwargs):
+        self.calls += 1
+        if self.errors:
+            raise self.errors.pop(0)
+        return "ok"
+
+
+def test_commit_retried_on_502_and_429(monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    api = _Api([_HTTPErr(502), _HTTPErr(429)])
+    assert pth.create_commit_with_retry(api, repo_id="x") == "ok"
+    assert api.calls == 3
+
+
+def test_commit_not_retried_on_412_stale_parent(monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    api = _Api([_HTTPErr(412)])
+    with pytest.raises(_HTTPErr):
+        pth.create_commit_with_retry(api, repo_id="x")
+    assert api.calls == 1
+
+
+def test_commit_raises_after_last_try(monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    api = _Api([ConnectionError("reset")] * 4)
+    with pytest.raises(ConnectionError):
+        pth.create_commit_with_retry(api, tries=4, repo_id="x")
+    assert api.calls == 4

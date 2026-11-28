@@ -138,7 +138,7 @@ def main() -> int:
     from huggingface_hub import (CommitOperationAdd, HfApi, get_token,
                                  hf_hub_download)
     from publish_to_huggingface import (BUILD_DIR, DOWNLOAD_DIR, check_types,
-                                        month_file)
+                                        create_commit_with_retry, month_file)
     from repair_section_leaks import all_months
 
     started = time.time()
@@ -228,8 +228,8 @@ def main() -> int:
                 pq.write_table(after, dest, compression="zstd",
                                compression_level=12)
                 check_types(dest)
-                info = api.create_commit(
-                    repo_id=args.repo, repo_type="dataset",
+                info = create_commit_with_retry(
+                    api, repo_id=args.repo, repo_type="dataset",
                     operations=[CommitOperationAdd(
                         path_in_repo=name, path_or_fileobj=str(dest))],
                     parent_commit=revision,

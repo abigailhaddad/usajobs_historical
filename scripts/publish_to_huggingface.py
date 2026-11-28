@@ -562,6 +562,38 @@ def month_file(month):
     return f"data/{month.replace('-', '_')}.parquet"
 
 
+# huggingface_hub retries its LFS/xet uploads but not the commit request
+# itself, so one 429 or 502 there failed the whole day's publish.
+HF_RETRY_STATUS = {429, 500, 502, 503, 504}
+
+
+def hf_retryable(exc):
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    if status is not None:
+        return status in HF_RETRY_STATUS
+    if isinstance(exc, (ConnectionError, TimeoutError)):
+        return True
+    return (type(exc).__module__ or "").split(".")[0] in (
+        "httpx", "httpcore", "requests", "urllib3")
+
+
+def create_commit_with_retry(api, tries=4, base_seconds=15, **kwargs):
+    """api.create_commit(**kwargs), retried on 429/5xx and dropped connections
+    (15s, 30s, 60s). Anything else -- including 412 from a stale
+    parent_commit -- raises at once, as does the last failure."""
+    import time
+    for attempt in range(tries):
+        try:
+            return api.create_commit(**kwargs)
+        except Exception as e:
+            if attempt + 1 >= tries or not hf_retryable(e):
+                raise
+            wait = base_seconds * 2 ** attempt
+            print(f"  HuggingFace commit failed ({type(e).__name__}: {e}); "
+                  f"retry {attempt + 1}/{tries - 1} in {wait}s")
+            time.sleep(wait)
+
+
 def download_month(repo, month, token):
     """The month file already on HuggingFace, or None if there is not one.
 
@@ -1259,8 +1291,8 @@ def main() -> int:
         message = f"+{added:,} announcements, {len(manifest):,} total"
         if dropped:
             message += f" ({dropped:,} listed but in no file removed)"
-        api.create_commit(repo_id=args.repo, repo_type="dataset",
-                          operations=ops, commit_message=message)
+        create_commit_with_retry(api, repo_id=args.repo, repo_type="dataset",
+                                 operations=ops, commit_message=message)
         print(f"\nPushed {len(written)} month(s) to {args.repo}: {message}")
         # Uploaded, so the local copies are dead weight: ~100 MB a month.
         for m in written:
