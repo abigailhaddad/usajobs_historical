@@ -29,6 +29,10 @@ on:
         description: "Override historical collection end date (YYYY-MM-DD). Defaults to today."
         type: string
         default: ""
+      rebuild_extract:
+        description: "Rebuild the weekly newsletter's extract (weekly/) from every month file: 155 whole-file downloads. Needed once, when the dataset has none."
+        type: boolean
+        default: false
 
 # Needed for pushing changes back to repo and creating PRs.
 # actions: read lets the `check` job list this workflow's earlier runs.
@@ -601,12 +605,18 @@ jobs:
         # issue #707), the first publish to read other years' mirror files for
         # re-opened postings. 10GB still leaves ~5 GiB for pyarrow and the rest.
         DUCKDB_MEMORY_LIMIT: 10GB
+        REBUILD_EXTRACT: ${{ inputs.rebuild_extract }}
       run: |
         # Metadata keeps changing after a posting appears (close dates,
         # opening status), so rewrite every month once a month; the daily run
         # only republishes the months that gained rows.
         REFRESH=""
         [ "$(date -u +%d)" = "01" ] && REFRESH="--refresh-all"
+        # The weekly newsletter's extract (weekly/) is updated by every publish
+        # that writes month files. Only the first run builds it from every
+        # month file, on request.
+        FIRST="$REFRESH"
+        [ "$REBUILD_EXTRACT" = "true" ] && FIRST="$FIRST --rebuild-extract"
         # A refused month (exit 3) does not fail the run -- the dataset is
         # downstream of everything that matters here -- but it is not quiet
         # either: the publisher writes logs/HF_PUBLISH_WARNING.txt, and the
@@ -622,7 +632,7 @@ jobs:
         set +e
         for year in "" $(cat logs/gap_filled_years.txt 2>/dev/null); do
           if [ -z "$year" ]; then
-            python scripts/publish_to_huggingface.py $REFRESH
+            python scripts/publish_to_huggingface.py $FIRST
           else
             echo "Publishing gap-filled rows for $year"
             python scripts/publish_to_huggingface.py --year "$year"
