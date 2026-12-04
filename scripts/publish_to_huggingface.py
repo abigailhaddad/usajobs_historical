@@ -33,6 +33,7 @@ publishing from here avoids a cross-repo dependency on it.
 """
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -42,6 +43,7 @@ import duckdb
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from listings import HISTORICAL, PRIOR_COL, SCRAPED, year_files  # noqa: E402
+import weekly_extract  # noqa: E402
 
 REPO_ID = os.environ.get("HF_DATASET_REPO", "abigailhaddad/usajobs-scraping")
 
@@ -296,6 +298,16 @@ def parse_args():
                         "or a fresh scan. The map is still corrected against "
                         "every month file this run downloads.")
     p.add_argument("--data-dir", default=str(DATA_DIR))
+    p.add_argument("--rebuild-extract", action="store_true",
+                   help="Build the weekly newsletter's extract (weekly/, see weekly_extract.py) from every month "
+                        "file instead of updating the one on the dataset: one whole-file download per month "
+                        "file, each deleted after it is read. Needed once, when the dataset has no extract yet, "
+                        "and after anything else rewrote month files.")
+    p.add_argument("--check-extract", action="store_true",
+                   help="Compare the extract on the dataset with every month file, one whole-file download at "
+                        "a time, and exit 1 on any difference. Reads nothing local and uploads nothing.")
+    p.add_argument("--no-extract", action="store_true",
+                   help="Do not build or upload the weekly extract")
     return p.parse_args()
 
 
@@ -904,6 +916,128 @@ def published_control_numbers(repo: str, token) -> set:
         return {line.strip() for line in f if line.strip()}
 
 
+# ── The weekly newsletter's extract (weekly_extract.py) ──────────────────────
+
+# Apart from DOWNLOAD_DIR so that deleting a month file after it is read does not delete the extract being compared.
+EXTRACT_DIR = BUILD_DIR / "extract_downloads"
+
+
+def _release_downloads(_path=None):
+    import shutil
+    shutil.rmtree(DOWNLOAD_DIR, ignore_errors=True)
+
+
+def download_extract(repo, token):
+    """({part file: local path}, sidecar dict) of the extract on the dataset, or (None, None) if it has none.
+
+    Only "not there" (404) means none; any other failure raises, as for download_month."""
+    from huggingface_hub import hf_hub_download
+    from huggingface_hub.errors import EntryNotFoundError
+    try:
+        side = hf_hub_download(repo, weekly_extract.SIDECAR, repo_type="dataset", token=token, cache_dir=EXTRACT_DIR)
+    except EntryNotFoundError:
+        return None, None
+    files = {rel: hf_hub_download(repo, rel, repo_type="dataset", token=token, cache_dir=EXTRACT_DIR)
+             for rel, _, _ in weekly_extract.PARTS.values()}
+    return files, json.loads(Path(side).read_text())
+
+
+def month_hashes(repo, token):
+    """{YYYY_MM: SHA-256 the Hub lists} for every month file on the dataset, from its file listing (no download)."""
+    from huggingface_hub import HfApi
+    out = {}
+    for f in HfApi(token=token).list_repo_tree(repo, path_in_repo="data", repo_type="dataset"):
+        name = os.path.basename(f.path)
+        if name.endswith(".parquet") and len(name) == len("YYYY_MM.parquet") and name[4] == "_":
+            out[name[:-len(".parquet")]] = getattr(getattr(f, "lfs", None), "sha256", None)
+    return out
+
+
+def prepare_extract(args, token, on_dataset, written, today=None):
+    """The weekly extract to upload with this run's month files: ([CommitOperationAdd], sidecar), or ([], None).
+
+    The months rebuilt this run are projected from the files just written (BUILD_DIR); every other month is
+    carried over from the extract already on the dataset, whose sidecar must list it. With --rebuild-extract every
+    month is read from its month file instead (a whole-file download each, deleted after use). A dataset with no
+    extract and no --rebuild-extract gets none, with a warning: a partial extract would look complete. A mismatch
+    (weekly_extract.ExtractMismatch) uploads no extract and warns; the month files are not held back for it.
+    Returns ([], None) in each of those cases, and also when nothing was written, no month file changed, and the
+    extract is current."""
+    import duckdb
+    from datetime import date
+    from huggingface_hub import CommitOperationAdd
+    to_name = lambda m: m.replace("-", "_")
+    months = sorted({to_name(m) for m in on_dataset} | {to_name(m) for m in written})
+    paths = {to_name(m): str(BUILD_DIR / month_file(m)) for m in written}
+    as_of = today or date.today()
+    # Not the publisher's own connection: it does not keep row order, and the extract is written in month order.
+    con = duckdb.connect()
+    try:
+        if args.rebuild_extract:
+            info = weekly_extract.build(
+                con, BUILD_DIR, months, as_of, month_paths=paths,
+                fetch=lambda m: download_month(args.repo, m.replace("_", "-"), token), release=_release_downloads)
+        else:
+            prior, prior_info = download_extract(args.repo, token)
+            if prior is None:
+                warn("the dataset has no weekly extract, so none was built (the newsletter needs one). Run "
+                     "publish_to_huggingface.py --rebuild-extract once.")
+                return [], None
+            uncovered = weekly_extract.check_sidecar_covers(
+                prior_info, {to_name(m) for m in on_dataset} - set(paths))
+            if uncovered:
+                warn(f"the weekly extract on the dataset does not cover month file(s) {', '.join(uncovered)}, so "
+                     f"none was built. Run publish_to_huggingface.py --rebuild-extract.")
+                return [], None
+            # A month file someone else rewrote since the extract was built (the re-fetch scripts commit month
+            # files on their own) is read again, whole, instead of carried over.
+            carried = [m for m in months if m not in paths]
+            refetch = weekly_extract.changed_months(prior_info, month_hashes(args.repo, token), carried)
+            if not written and not refetch:
+                return [], None
+            if refetch:
+                print(f"Weekly extract: month file(s) {', '.join(refetch)} changed since the extract was built; "
+                      f"reading them again")
+            info = weekly_extract.build(
+                con, BUILD_DIR, months, as_of, month_paths=paths, prior=prior, prior_info=prior_info,
+                refetch=refetch, fetch=lambda m: download_month(args.repo, m.replace("_", "-"), token),
+                release=_release_downloads)
+    except weekly_extract.ExtractMismatch as e:
+        warn(f"REFUSED the weekly extract: {e}. Month files were published without it; the newsletter refuses "
+             f"to run on a stale extract until it is rebuilt.")
+        return [], None
+    finally:
+        con.close()
+    sidecar = weekly_extract.write_sidecar(info, BUILD_DIR)
+    ops = [CommitOperationAdd(path_in_repo=rel, path_or_fileobj=str(BUILD_DIR / rel))
+           for rel, _, _ in weekly_extract.PARTS.values()]
+    ops.append(CommitOperationAdd(path_in_repo=weekly_extract.SIDECAR, path_or_fileobj=str(sidecar)))
+    sizes = ", ".join(f"{rel} {(BUILD_DIR / rel).stat().st_size / 1e6:.1f} MB, {info['parts'][part]['rows']:,} rows"
+                      for part, (rel, _, _) in weekly_extract.PARTS.items())
+    print(f"Weekly extract: {sizes}")
+    return ops, info
+
+
+def check_extract(args, token) -> int:
+    """--check-extract: 0 when the extract on the dataset is the same query over every month file, else 1."""
+    import duckdb
+    files, info = download_extract(args.repo, token)
+    if files is None:
+        print("The dataset has no weekly extract")
+        return 1
+    months = sorted(m.replace("-", "_") for m in dataset_months(args.repo, token))
+    problems = [f"month file {m} is not covered by the extract's sidecar"
+                for m in weekly_extract.check_sidecar_covers(info, set(months))]
+    problems += weekly_extract.audit(
+        duckdb.connect(), files, info, months,
+        fetch=lambda m: download_month(args.repo, m.replace("_", "-"), token), release=_release_downloads)
+    for line in problems:
+        print(f"MISMATCH {line}")
+    print(f"Checked the extract against {len(months)} month files: "
+          f"{'identical' if not problems else f'{len(problems)} difference(s)'}")
+    return 1 if problems else 0
+
+
 # The tripwire the daily workflow turns into a GitHub issue. A refused or
 # stalled publish exits cleanly enough that the run stays green -- that is how
 # the 2026-10-02 stall went unnoticed for two weeks -- so this file, not the
@@ -1016,6 +1150,9 @@ def check_section_shape(con, files, cns, repo, token, months):
 
 def main() -> int:
     args = parse_args()
+    if args.check_extract:
+        from huggingface_hub import get_token
+        return check_extract(args, os.environ.get("HF_TOKEN") or get_token())
     data_dir = Path(args.data_dir)
     hist = data_dir / f"historical_jobs_{args.year}.parquet"
     scraped = data_dir / f"scraped_jobs_{args.year}.parquet"
@@ -1246,6 +1383,12 @@ def main() -> int:
         # A broken check must not cost a day's publish, nor pass silently.
         warn(f"Section shape check failed to run: {e!r}")
 
+    # The weekly newsletter's extract, from the month files just written and the extract already on the dataset,
+    # uploaded in the same commit as the month files below.
+    extract_ops, extract_info = ([], None) if args.no_extract else prepare_extract(
+        args, token, on_dataset, written)
+    extract_refused = not args.no_extract and not extract_ops and bool(written)
+
     # The map and the manifest follow the files actually written. A posting
     # moved out of a month as a duplicate is still located in its other file.
     for month, built in written.items():
@@ -1275,9 +1418,9 @@ def main() -> int:
               f"manifest would hold {len(manifest):,} (+{added:,}, "
               f"-{dropped:,})")
         check_freshness(con, str(hist), set(manifest))
-        return EXIT_REFUSED if refused else 0
+        return EXIT_REFUSED if refused or extract_refused else 0
 
-    if written or dropped or not had_locations:
+    if written or dropped or not had_locations or extract_ops:
         # One commit for everything. File-by-file would mean a commit per
         # month plus the manifest, leaving the dataset briefly inconsistent.
         from huggingface_hub import CommitOperationAdd, HfApi
@@ -1288,6 +1431,7 @@ def main() -> int:
         ops += [CommitOperationAdd(path_in_repo=n,
                                    path_or_fileobj=str(BUILD_DIR / n))
                 for n in ("manifest.csv", LOCATIONS_FILE)]
+        ops += extract_ops
         message = f"+{added:,} announcements, {len(manifest):,} total"
         if dropped:
             message += f" ({dropped:,} listed but in no file removed)"
@@ -1323,7 +1467,7 @@ def main() -> int:
                   f"{Path(path).name} is now {after:,.0f} MB")
 
     check_freshness(con, str(hist), set(manifest))
-    return EXIT_REFUSED if refused else 0
+    return EXIT_REFUSED if refused or extract_refused else 0
 
 
 def cleanup_downloads():
