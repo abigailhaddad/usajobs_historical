@@ -1473,6 +1473,7 @@ def main() -> int:
 def cleanup_downloads():
     import shutil
     shutil.rmtree(DOWNLOAD_DIR, ignore_errors=True)
+    shutil.rmtree(EXTRACT_DIR, ignore_errors=True)
 
 
 if __name__ == "__main__":
