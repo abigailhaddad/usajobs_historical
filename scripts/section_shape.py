@@ -111,12 +111,14 @@ def merge(profiles):
 
 
 def month_profile(repo, month, token=None):
+    """Profile of one month file, read from a whole-file download (one request), not over HfFileSystem, which
+    sends a request per footer, row group and column and counts against the account's Hugging Face limit."""
     import pyarrow.parquet as pq
-    from huggingface_hub import HfFileSystem
-    from publish_to_huggingface import month_file
-    fs = HfFileSystem(token=token)
-    with fs.open(f"datasets/{repo}/{month_file(month)}", "rb") as fh:
-        t = pq.read_table(fh, columns=SECTIONS)
+    from publish_to_huggingface import download_month
+    path = download_month(repo, month, token)
+    if path is None:
+        raise FileNotFoundError(f"no month file for {month} in {repo}")
+    t = pq.read_table(path, columns=SECTIONS)
     return profile({s: t.column(s).to_pylist() for s in SECTIONS})
 
 
