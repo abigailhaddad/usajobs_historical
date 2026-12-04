@@ -95,3 +95,27 @@ class TestRepair:
         assert fixed.column("text").equals(t.column("text"))
         assert fixed.column("majorDuties").to_pylist()[0] == \
             clean_row(1)["majorDuties"]
+
+
+def test_month_profile_reads_a_whole_file_download_not_hffilesystem(tmp_path, monkeypatch):
+    """No network: download_month is replaced, and HfFileSystem would fail the test if it were used."""
+    import huggingface_hub
+    import pandas as pd
+    import publish_to_huggingface as pub
+    import section_shape as ss
+
+    def no_fs(*a, **k):
+        raise AssertionError("HfFileSystem must not be used")
+
+    monkeypatch.setattr(huggingface_hub, "HfFileSystem", no_fs)
+    df = pd.DataFrame({s: ["You will be told. Final three words"] * 3 for s in ss.SECTIONS})
+    df.to_parquet(tmp_path / "m.parquet")
+    calls = []
+    monkeypatch.setattr(pub, "download_month", lambda repo, month, token: calls.append((repo, month)) or str(tmp_path / "m.parquet"))
+    prof = ss.month_profile("x/y", "2026-08")
+    assert calls == [("x/y", "2026-08")]
+    assert all(prof[s]["n"] == 3 for s in ss.SECTIONS)
+    monkeypatch.setattr(pub, "download_month", lambda *a: None)
+    import pytest
+    with pytest.raises(FileNotFoundError):
+        ss.month_profile("x/y", "2099-01")
