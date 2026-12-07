@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-06T16:48:14.517382",
-  "total_jobs": 3294300,
+  "generated_at": "2026-12-07T01:45:06.165350",
+  "total_jobs": 3294708,
   "total_fields": 48,
   "field_year": 2025,
   "file_size": "1.1GB",
-  "latest_job_date": "2026-12-06",
+  "latest_job_date": "2026-12-07",
   "data_coverage": [
     {
       "year": 2013,
@@ -99,10 +99,10 @@
     },
     {
       "year": 2026,
-      "total_jobs": 245379,
-      "jobs_opened": 245379,
-      "jobs_closed": 241727,
-      "coverage": "Current through December 06, 2026"
+      "total_jobs": 245787,
+      "jobs_opened": 245787,
+      "jobs_closed": 242116,
+      "coverage": "Current through December 07, 2026"
     }
   ],
   "all_fields": [
@@ -117,7 +117,7 @@
     {
       "field_name": "JobCategories",
       "field_type": "JSON Array",
-      "examples": "[{\"series\": \"0850\"}, {\"series\": \"0830\"}, {\"series\": \"0801\"}, {\"series\": \"0810\"}, {\"series\": \"0808\"}], [{\"series\": \"0808\"}, {\"series\": \"0801\"}, {\"series\": \"0850\"}, {\"series\": \"0810\"}, {\"series\": \"0830\"}], [{\"series\": \"0899\"}, {\"series\": \"1399\"}, {\"series\": \"0499\"}], [{\"series\": \"1499\"}] (1818 unique)",
+      "examples": "[{\"series\": \"0861\"}, {\"series\": \"0830\"}, {\"series\": \"0854\"}, {\"series\": \"0801\"}, {\"series\": \"0855\"}, {\"series\": \"0896\"}], [{\"series\": \"1515\"}, {\"series\": \"1550\"}, {\"series\": \"1301\"}, {\"series\": \"1520\"}, {\"series\": \"0801\"}], [{\"series\": \"1152\"}], [{\"series\": \"1301\"}, {\"series\": \"0401\"}, {\"series\": \"0819\"}] (1818 unique)",
       "completeness_percent": 87,
       "completeness_class": "warning",
       "unique_count": 1818
@@ -141,7 +141,7 @@
     {
       "field_name": "agencyLevelSort",
       "field_type": "String",
-      "examples": "Department of the Navy\\U.S. Pacific Fleet, Department of Veterans Affairs\\Deputy Assistant Secretary for Congressional Affairs, General Services Administration\\Office of Governmentwide Policy, Department of Homeland Security\\U.S. Secret Service (462 unique)",
+      "examples": "Department of the Interior\\Bureau of Safety and Environmental Enforcement, Equal Employment Opportunity Commission, Department of Agriculture\\Office of the Inspector General, Export-Import Bank of the United States (462 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 462
@@ -165,7 +165,7 @@
     {
       "field_name": "announcementNumber",
       "field_type": "String",
-      "examples": "25-12666584-DNI/NCTC/DII, CBTA-12809900-26-MAJ, HI-12660363-AR-25-044, NE-1612-GETT-26-12836376-OC (166831 unique)",
+      "examples": "EUJD255505516491, HSJW258526050733HW, ST-12842036-26-LLC, ST-12699506-25-NAD (166831 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 166831
@@ -173,7 +173,7 @@
     {
       "field_name": "appointmentType",
       "field_type": "String",
-      "examples": "Summer, Detail, Multiple, Recent graduates (13 unique)",
+      "examples": "Temporary promotion, Detail, Intermittent, Summer (13 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 13
@@ -205,7 +205,7 @@
     {
       "field_name": "hiringAgencyCode",
       "field_type": "String",
-      "examples": "EDEA, AF34, DLWH, FC00 (444 unique)",
+      "examples": "HE60, HE38, FW00, NV76 (444 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 444
@@ -213,7 +213,7 @@
     {
       "field_name": "hiringAgencyName",
       "field_type": "String",
-      "examples": "Program Support Center, Seventh Army Training Command, Export-Import Bank of the United States, National Nuclear Security Administration (432 unique)",
+      "examples": "Smithsonian Institution , Air Mobility Command, Veterans Health Administration, Office of Management and Budget (432 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 432
@@ -221,7 +221,7 @@
     {
       "field_name": "hiringDepartmentCode",
       "field_type": "String",
-      "examples": "NV, RF, LA, TB (95 unique)",
+      "examples": "AN, PU, IB, SS (95 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 95
@@ -229,7 +229,7 @@
     {
       "field_name": "hiringDepartmentName",
       "field_type": "String",
-      "examples": "Other Agencies and Independent Organizations, Department of the Air Force, Executive Office of the President, Department of Defense (26 unique)",
+      "examples": "Department of Housing and Urban Development, Department of Defense, Legislative Branch, Department of the Air Force (26 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 26
@@ -237,7 +237,7 @@
     {
       "field_name": "hiringSubelementName",
       "field_type": "String",
-      "examples": "12 Pharmacy Benefits Management, Consolidated Mail Outpatient Pharmacy, Facilities Sec., Station 764, Commander, Electronic Attack Wing, U.S. Pacific Fleet (COMVAOWINGPAC), Life Cycle Management, U.S. FLEET CYBER COMMAND (27131 unique)",
+      "examples": "USAG Italy - MWR, Casa Toscana Army Lodging, Camp Darby, Livorno, Italy, DHN East; Army Community Hospital Blanchfield; Directorate of Resource Management, Hilton Head Airport (HXD), CJRM ANDERSEN AIR FORCE BASE GUAM N92 (27131 unique)",
       "completeness_percent": 73,
       "completeness_class": "warning",
       "unique_count": 27131
@@ -245,7 +245,7 @@
     {
       "field_name": "hiringpaths",
       "field_type": "JSON Array",
-      "examples": "[{\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}], [{\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}], [{\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Family of overseas employees\"}], [{\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Recent graduates\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"National Guard and reserves\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Native Americans\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}] (666 unique)",
+      "examples": "[{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Special authorities\"}], [{\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}], [{\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Special authorities\"}], [{\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Senior executives\"}] (666 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 666
@@ -253,7 +253,7 @@
     {
       "field_name": "inserted_at",
       "field_type": "String",
-      "examples": "2025-09-19T23:48:20.037712, 2025-09-19T23:49:30.655556, 2025-09-19T23:44:10.353622, 2025-10-02T07:07:29.400326 (161987 unique)",
+      "examples": "2025-10-25T07:07:37.687521, 2025-09-19T23:40:43.915977, 2025-09-19T23:13:38.392506, 2025-09-19T23:30:46.581834 (161987 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 161987
@@ -261,7 +261,7 @@
     {
       "field_name": "jobcategories",
       "field_type": "JSON Array",
-      "examples": "[{\"series\": \"1099\"}], [{\"series\": \"0399\"}], [{\"series\": \"0110\"}], [{\"series\": \"1102\"}] (565 unique)",
+      "examples": "[{\"series\": \"1710\"}], [{\"series\": \"2144\"}], [{\"series\": \"7420\"}], [{\"series\": \"2010\"}] (565 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 565
@@ -269,7 +269,7 @@
     {
       "field_name": "last_seen",
       "field_type": "String",
-      "examples": "2025-09-19T23:47:00.315234, 2025-09-19T23:53:07.138171, 2025-09-19T23:07:31.679018, 2025-09-19T23:41:45.485543 (113198 unique)",
+      "examples": "2025-09-19T23:35:22.022526, 2025-09-19T23:18:00.896482, 2025-09-19T23:16:42.175140, 2025-09-19T23:24:57.486255 (113198 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 113198
@@ -277,7 +277,7 @@
     {
       "field_name": "maximumGrade",
       "field_type": "String",
-      "examples": "31, 60, 03, 27 (117 unique)",
+      "examples": "JI, AQ, ES, 2 (117 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 117
@@ -293,7 +293,7 @@
     {
       "field_name": "minimumGrade",
       "field_type": "String",
-      "examples": "F, 99, ED, KL (116 unique)",
+      "examples": "M, GJ, K, 05 (116 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 116
@@ -309,7 +309,7 @@
     {
       "field_name": "payScale",
       "field_type": "String",
-      "examples": "XE, DR, KO, NC (163 unique)",
+      "examples": "NN, MC, KP, CL (163 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 163
@@ -317,7 +317,7 @@
     {
       "field_name": "positionCloseDate",
       "field_type": "String",
-      "examples": "2025-02-15, 2026-04-08, 2026-07-17, 2025-02-17 (652 unique)",
+      "examples": "2025-02-03, 2026-04-10, 2025-12-15, 2026-01-06 (652 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 652
@@ -325,7 +325,7 @@
     {
       "field_name": "positionExpireDate",
       "field_type": "String",
-      "examples": "2025-12-01, 2025-04-12, 2026-08-24, 2026-04-08 (571 unique)",
+      "examples": "2025-12-01, 2025-12-10, 2025-05-03, 2026-05-14 (571 unique)",
       "completeness_percent": 11,
       "completeness_class": "poor",
       "unique_count": 571
@@ -333,7 +333,7 @@
     {
       "field_name": "positionOpenDate",
       "field_type": "String",
-      "examples": "2025-08-07, 2025-06-21, 2025-10-27, 2025-02-18 (363 unique)",
+      "examples": "2025-05-16, 2025-09-25, 2025-12-29, 2025-05-01 (363 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 363
@@ -349,7 +349,7 @@
     {
       "field_name": "positionTitle",
       "field_type": "String",
-      "examples": "Air Interdiction Agent (CDI), Nuclear Medicine Technologist - Multi-Modality, Registered Nurse-Oncology/Chemotherapy, Registered Nurse - Inpatient (Medical/Surgical Telemetry Unit A1) (44484 unique)",
+      "examples": "Continuous Opening - ACF SME (Engineers) (DC/VA), Physician Assistant - Primary Care (PACT), SECRETARY (OFFICE AUTOMATION)-Direct Hire Authority, MEDICAL CARE TRANSPORTATION TECHNICIAN(PARAMEDIC) (44484 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 44484
@@ -357,7 +357,7 @@
     {
       "field_name": "positionlocations",
       "field_type": "JSON Array",
-      "examples": "[{\"positionLocationCity\": \"Milan\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Westover Air Reserve Base\", \"positionLocationState\": \"Massachusetts\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Washington\", \"positionLocationState\": \"District of Columbia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Millington\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Olympia\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tacoma\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}] (3071 unique)",
+      "examples": "[{\"positionLocationCity\": \"White City\", \"positionLocationState\": \"Oregon\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Bangor\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Junction City\", \"positionLocationState\": \"Kansas\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Mosca\", \"positionLocationState\": \"Colorado\", \"positionLocationCountry\": \"United States\"}] (3071 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 3071
@@ -365,7 +365,7 @@
     {
       "field_name": "priorListings",
       "field_type": "JSON Array",
-      "examples": "[{\"positionOpenDate\": \"2025-04-02\", \"positionCloseDate\": \"2025-12-31\", \"positionOpeningStatus\": \"Candidate selected\", \"announcementNumber\": \"CBSU-12717672-25-BL\", \"positionTitle\": \"Physician - Allergy & Immunology\"}], [{\"positionOpenDate\": \"2025-10-02\", \"positionCloseDate\": \"2025-10-08\", \"positionOpeningStatus\": \"Candidate selected\", \"announcementNumber\": \"OFAM-SMP-12807630-ERO\", \"positionTitle\": \"PROGRAM MANAGER\"}], [{\"positionOpenDate\": \"2024-06-20\", \"positionCloseDate\": \"2024-06-28\", \"positionOpeningStatus\": \"Job closed\", \"announcementNumber\": \"AF-FY24-GS-2152-10-SPLASH\", \"positionTitle\": \"Air Traffic Control Tower Watch Supervisor\"}], [{\"positionOpenDate\": \"2024-10-01\", \"positionCloseDate\": \"2025-09-30\", \"positionOpeningStatus\": \"Job closed\", \"announcementNumber\": \"24-12198920-6899/DIHD\", \"positionTitle\": \"Data Lifecycle Specialist\"}] (308 unique)",
+      "examples": "[{\"positionOpenDate\": \"2025-10-15\", \"positionCloseDate\": \"2025-10-29\", \"positionOpeningStatus\": \"Candidate selected\", \"announcementNumber\": \"DHA-26-12816053-CBXH-JAR\", \"positionTitle\": \"Wildland Firefighter (AFMO) - Direct Hire Authority\"}], [{\"positionOpenDate\": \"2024-11-14\", \"positionCloseDate\": \"2025-11-13\", \"positionOpeningStatus\": \"Accepting applications\", \"announcementNumber\": \"IHS-25-GP-12603525-DHA\", \"positionTitle\": \"Diagnostic Radiologic Technologist (Mammography)\"}], [{\"positionOpenDate\": \"2024-10-01\", \"positionCloseDate\": \"2025-03-18\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"WV-12503630-AR-24-069\", \"positionTitle\": \"TITLE 32 SURFACE MAINTENANCE MECHANIC WG-5801-10\"}], [{\"positionOpenDate\": \"2025-09-29\", \"positionCloseDate\": \"2025-12-31\", \"positionOpeningStatus\": \"Job closed\", \"announcementNumber\": \"25-BPA-J01004-12782861-BL\", \"positionTitle\": \"Electrical- Mechanical Test and Development Craftsman I & II\"}] (308 unique)",
       "completeness_percent": 0,
       "completeness_class": "poor",
       "unique_count": 308
@@ -373,7 +373,7 @@
     {
       "field_name": "promotionPotential",
       "field_type": "String",
-      "examples": "39, FG09, 07, Yes (77 unique)",
+      "examples": "25, MC, PB1, 37 (77 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 77
@@ -437,7 +437,7 @@
     {
       "field_name": "totalOpenings",
       "field_type": "String",
-      "examples": "60, FEW, 19, fEW (90 unique)",
+      "examples": "50, 1, fEW, 54 (90 unique)",
       "completeness_percent": 89,
       "completeness_class": "warning",
       "unique_count": 90
