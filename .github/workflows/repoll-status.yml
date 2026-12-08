@@ -4,10 +4,10 @@ name: Repoll Historical Status
 # workflow already refreshes the recent window). Runs on its own so a slow or
 # large repoll can never block today's data from publishing.
 #
-# Rotation: one year-group per run, cycling by day-of-year. 2013-2015 (26
-# non-final dates combined, as of 2026-11-22) is the only multi-year slot;
-# every year from 2016 through the current year gets its own — a full
-# sweep every ~12 days today, extending by one day each new year.
+# Rotation: one year-group per run, whichever has waited longest (see
+# scripts/repoll_rotation.py). 2013-2015 (26 non-final dates combined, as of
+# 2026-11-22) is the only multi-year group; every year from 2016 through the
+# current year is its own — 12 groups today.
 #
 # Until 2026-11-21 this was a single 2013-2018 slot (see #769/#773): at the
 # 4-worker/slower-503-backoff settings from #767, that slot's ~975 dates
@@ -30,7 +30,7 @@ on:
   workflow_dispatch:
     inputs:
       years:
-        description: "Override years to repoll (space-separated, e.g. '2025 2026'). Blank = today's rotation."
+        description: "Override years to repoll (space-separated, e.g. '2025 2026'). Blank = the next in rotation."
         type: string
         default: ""
       max_minutes:
@@ -78,7 +78,7 @@ jobs:
     # The repoll rewrites listings and moves re-opened postings between year
     # files (scripts/listings.py); test that before it touches the data.
     - name: Test the listing refresh
-      run: python -m pytest scripts/tests/test_listings.py scripts/tests/test_repoll_fetch.py -q
+      run: python -m pytest scripts/tests/test_listings.py scripts/tests/test_repoll_fetch.py scripts/tests/test_repoll_rotation.py -q
 
     - name: Download data from R2
       env:
@@ -136,27 +136,29 @@ jobs:
         print('R2 download validated: all historical files present and non-empty')
         "
 
-    - name: Re-poll status for non-final jobs
+    - name: Pick the years
+      id: pick
       env:
-        GITHUB_ACTIONS: true
+        R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+        R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
         REPOLL_YEARS: ${{ inputs.years }}
-        MAX_MINUTES: ${{ inputs.max_minutes || '100' }}
       run: |
         if [ -n "$REPOLL_YEARS" ]; then
           YEARS="$REPOLL_YEARS"
           echo "Manual override — repolling years: $YEARS"
         else
-          # One year-group per run, rotating by day-of-year. 2013-2015 is the
-          # only multi-year slot (genuinely sparse — 26 non-final dates
-          # combined); every year from 2016 through the CURRENT year gets
-          # its own slot, so the rotation extends automatically each
-          # January. (2016-2018 used to share a slot too; split out after a
-          # live run showed that trio alone still didn't fit the budget —
-          # see #769/#773.)
-          YEARS=$(python3 -c "import datetime; cy=datetime.date.today().year; groups=[list(range(2013,2016))]+[[y] for y in range(2016,cy+1)]; doy=datetime.date.today().timetuple().tm_yday; print(' '.join(map(str, groups[doy % len(groups)])))")
+          YEARS=$(python3 scripts/repoll_rotation.py pick)
           echo "Rotation selected years: $YEARS"
         fi
+        echo "years=$YEARS" >> "$GITHUB_OUTPUT"
 
+    - name: Re-poll status for non-final jobs
+      env:
+        GITHUB_ACTIONS: true
+        YEARS: ${{ steps.pick.outputs.years }}
+        MAX_MINUTES: ${{ inputs.max_minutes || '100' }}
+      run: |
         python scripts/repoll_status.py --years $YEARS --skip-recent-days 14 --max-minutes "$MAX_MINUTES"
 
     - name: Run data integrity tests
@@ -176,6 +178,7 @@ jobs:
         python -m pytest web/tests/test_filters.py -v
 
     - name: Sync to R2
+      id: sync
       if: steps.data_tests.outcome == 'success'
       env:
         R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -183,6 +186,22 @@ jobs:
         R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
       run: |
         python scripts/sync_to_r2.py
+
+    - name: Record what this run covered
+      if: always() && steps.pick.outcome == 'success'
+      env:
+        R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+        R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+        YEARS: ${{ steps.pick.outputs.years }}
+        SYNC: ${{ steps.sync.outcome }}
+      run: |
+        RESULT=--ok
+        if [ "$SYNC" != "success" ] || [ -e logs/REPOLL_DATE_ERRORS.txt ] || \
+           [ -e logs/REPOLL_INCOMPLETE.txt ] || [ -e logs/PAGINATION_UNDER_COLLECTION.txt ]; then
+          RESULT=--failed
+        fi
+        python3 scripts/repoll_rotation.py record $RESULT --years $YEARS
 
     - name: Upload status transitions CSV
       if: always()
