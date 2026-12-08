@@ -4,7 +4,8 @@ name: Repoll Historical Status
 # workflow already refreshes the recent window). Runs on its own so a slow or
 # large repoll can never block today's data from publishing.
 #
-# Rotation: one year-group per run, whichever has waited longest (see
+# Rotation: one year-group per run. This year is due every 3 days, last year
+# weekly, the one before every 14 days, older years every 30 (see
 # scripts/repoll_rotation.py). 2013-2015 (26 non-final dates combined, as of
 # 2026-11-22) is the only multi-year group; every year from 2016 through the
 # current year is its own — 12 groups today.
@@ -196,12 +197,7 @@ jobs:
         YEARS: ${{ steps.pick.outputs.years }}
         SYNC: ${{ steps.sync.outcome }}
       run: |
-        RESULT=--ok
-        if [ "$SYNC" != "success" ] || [ -e logs/REPOLL_DATE_ERRORS.txt ] || \
-           [ -e logs/REPOLL_INCOMPLETE.txt ] || [ -e logs/PAGINATION_UNDER_COLLECTION.txt ]; then
-          RESULT=--failed
-        fi
-        python3 scripts/repoll_rotation.py record $RESULT --years $YEARS
+        python3 scripts/repoll_rotation.py record --synced "$SYNC" --years $YEARS
 
     - name: Upload status transitions CSV
       if: always()
@@ -271,65 +267,34 @@ jobs:
             fs.unlinkSync(capFile);
           }
 
-    - name: Alert on dates the repoll could not fetch
+    # One issue per year-group: opened when something goes wrong twice in a
+    # row, added to while it stays open, closed by the next clean run.
+    - name: Open, update or close the repoll issue
       if: always()
       uses: actions/github-script@v7
       with:
         script: |
           const fs = require('fs');
-          const markerFile = 'logs/REPOLL_DATE_ERRORS.txt';
-          if (fs.existsSync(markerFile)) {
-            const content = fs.readFileSync(markerFile, 'utf8');
-            const today = new Date().toISOString().split('T')[0];
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const body = '## Repoll Could Not Fetch Some Dates\n\n' +
-              'The run finished, but these dates errored, so the statuses on them were ' +
-              'not refreshed. A date that fails the same way every rotation is never ' +
-              'repolled. (On 2026-10-13 four dates failed on an empty HTTP 204 and ' +
-              'nothing said so.)\n\n' +
-              '**Details:**\n```\n' + content + '\n```\n\n' +
-              '**Action:** Fetch one of the dates by hand: ' +
-              '`curl -s -A "Mozilla/5.0" "https://data.usajobs.gov/api/historicjoa?' +
-              'StartPositionOpenDate=DATE&EndPositionOpenDate=DATE"` and look at ' +
-              'what comes back.\n\n' +
-              `[View the workflow run](${runUrl})`;
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: 'Repoll Could Not Fetch Some Dates - ' + today,
-              body,
-              labels: ['bug', 'data-issue'],
-              assignees: ['abigailhaddad'],
-            });
-            fs.unlinkSync(markerFile);
-          }
-
-    - name: Alert if repoll did not finish its year
-      if: always()
-      uses: actions/github-script@v7
-      with:
-        script: |
-          const fs = require('fs');
-          const markerFile = 'logs/REPOLL_INCOMPLETE.txt';
-          if (fs.existsSync(markerFile)) {
-            const content = fs.readFileSync(markerFile, 'utf8');
-            const today = new Date().toISOString().split('T')[0];
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const body = '## Repoll Did Not Finish Its Assigned Year\n\n' +
-              'The historical status repoll hit its time budget before covering every date. ' +
-              'Partial progress was saved and synced; remaining dates will be retried on the next run. ' +
-              'If this recurs for the same year, the year may need splitting or the budget raising.\n\n' +
-              '**Details:**\n```\n' + content + '\n```\n\n' +
-              `[View the workflow run](${runUrl})`;
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: 'Repoll Incomplete - ' + today,
-              body,
-              labels: ['data-issue', 'automated'],
-              assignees: ['abigailhaddad'],
-            });
-            fs.unlinkSync(markerFile);
+          if (!fs.existsSync('logs/REPOLL_ALERT.json')) return;
+          const alert = JSON.parse(fs.readFileSync('logs/REPOLL_ALERT.json', 'utf8'));
+          const repo = context.repo;
+          const runUrl = `${context.serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`;
+          const open = await github.paginate(github.rest.issues.listForRepo,
+            { ...repo, state: 'open', labels: 'data-issue' });
+          const issue = open.find(i => i.title === alert.title);
+          if (alert.problems.length) {
+            const body = alert.problems.map(p => '- ' + p).join('\n') +
+              `\n\n[View the workflow run](${runUrl})`;
+            if (issue) {
+              await github.rest.issues.createComment({ ...repo, issue_number: issue.number, body });
+            } else {
+              await github.rest.issues.create({ ...repo, title: alert.title, body,
+                labels: ['bug', 'data-issue'], assignees: ['abigailhaddad'] });
+            }
+          } else if (alert.ok && issue) {
+            await github.rest.issues.createComment({ ...repo, issue_number: issue.number,
+              body: `Clean run, closing. ${runUrl}` });
+            await github.rest.issues.update({ ...repo, issue_number: issue.number, state: 'closed' });
           }
 
     - name: Alert on workflow failure
