@@ -541,11 +541,22 @@ RETRY_PASS_WAIT = 120
 # Stop the second pass after this many failures in a row: the API is still down,
 # and the next run will pick the dates up.
 RETRY_PASS_MAX_CONSECUTIVE_FAILURES = 2
+# Once a date has failed, the main pass stops this much before --max-minutes so
+# the second try has time to run (a share of the budget, capped). On 2026-12-08
+# (#814/#815) the main pass used all 100 minutes and 41 dates got no second try.
+RETRY_RESERVE_MINUTES = 15
+RETRY_RESERVE_SHARE = 0.15
+
+
+def main_pass_minutes(max_minutes: float, any_failed: bool) -> float:
+    if not any_failed:
+        return max_minutes
+    return max_minutes - min(RETRY_RESERVE_MINUTES, max_minutes * RETRY_RESERVE_SHARE)
 
 
 def retry_failed_dates(failed_dates: Dict[str, str], wait_seconds: float = RETRY_PASS_WAIT,
                        time_left=lambda: float("inf"), fetch=None,
-                       sleep=time.sleep) -> List[tuple]:
+                       sleep=None) -> List[tuple]:
     """Fetch each failed date once more, one at a time, after a pause.
 
     Returns [(date, jobs)] for the dates that worked and removes them from
@@ -555,6 +566,7 @@ def retry_failed_dates(failed_dates: Dict[str, str], wait_seconds: float = RETRY
     stay in failed_dates with their first error.
     """
     fetch = fetch or fetch_date_worker
+    sleep = sleep or time.sleep
     recovered = []
     if not failed_dates or time_left() <= wait_seconds:
         return recovered
@@ -722,7 +734,8 @@ def main():
         # Honor a wall-clock budget so the workflow always leaves time to
         # save, prep and sync. Partial progress is preserved (incremental
         # saves already happened) and the final save below flushes the rest.
-        if args.max_minutes and (time.time() - start_time) > args.max_minutes * 60:
+        if args.max_minutes and (time.time() - start_time) > main_pass_minutes(
+                args.max_minutes, bool(failed_dates)) * 60:
             stopped_early = True
             log(f"\n⏱️  Time budget of {args.max_minutes:.0f} min reached — "
                 f"stopping at {dates_queried}/{total_dates} dates. "
@@ -786,7 +799,7 @@ def main():
         i += batch_size
 
     # Give the dates that errored one more try before the final save.
-    if failed_dates and not stopped_early:
+    if failed_dates:
         def time_left():
             if not args.max_minutes:
                 return float("inf")
