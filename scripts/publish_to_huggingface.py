@@ -1104,18 +1104,19 @@ MIN_BASELINE_ROWS = 3000
 def check_section_shape(con, files, cns, repo, token, months):
     """Warn if the postings this run adds open or close differently from the
     ones published just before them -- the sign of a markup change leaking
-    page chrome into a section. See section_shape.py.
+    page chrome into a section. The published ones are weighted to the new
+    postings' agency mix. See section_shape.py.
 
     Warns rather than refuses: the text is still the page's, and holding it
     back would stall the publish over a defect that can be repaired later.
     """
-    from section_shape import SECTIONS, drift, profile
+    from section_shape import SECTIONS, agency_weights, drift, profile
     if not files or not cns:
         return
     con.execute("CREATE OR REPLACE TEMP TABLE fresh (cn VARCHAR)")
     con.executemany("INSERT INTO fresh VALUES (?)", [(c,) for c in cns])
     paths = ", ".join(f"'{f}'" for f in files)
-    cols = ", ".join(SECTIONS)
+    cols = ", ".join(["coalesce(hiringAgencyCode, '') AS agency", *SECTIONS])
     new = con.execute(f"""
         SELECT {cols} FROM read_parquet([{paths}])
         WHERE usajobsControlNumber IN (SELECT cn FROM fresh)""").df()
@@ -1139,8 +1140,9 @@ def check_section_shape(con, files, cns, repo, token, months):
         print(f"Section shape: only {len(old):,} published rows to compare "
               f"against; not checked")
         return
+    weights = agency_weights(old["agency"].tolist(), new["agency"].tolist())
     found = drift(profile({s: new[s].tolist() for s in SECTIONS}),
-                  profile({s: old[s].tolist() for s in SECTIONS}))
+                  profile({s: old[s].tolist() for s in SECTIONS}, weights))
     print(f"Section shape over {len(new):,} new postings against "
           f"{len(old):,} published: "
           f"{'as expected' if not found else f'{len(found)} change(s)'}")
