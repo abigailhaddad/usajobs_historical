@@ -548,6 +548,18 @@ RETRY_RESERVE_MINUTES = 15
 RETRY_RESERVE_SHARE = 0.15
 
 
+# When a whole batch comes back 503 the API is down, and carrying on spends the
+# budget failing date after date (41 of them on 2026-12-08). Wait instead; the
+# failed dates get their second try at the end.
+OUTAGE_PAUSE_SECONDS = 600
+OUTAGE_MAX_PAUSES = 3
+
+
+def is_outage(batch_errors: List[Optional[str]], workers: int) -> bool:
+    return (len(batch_errors) == workers > 1
+            and all(e and e.startswith("503 ") for e in batch_errors))
+
+
 def main_pass_minutes(max_minutes: float, any_failed: bool) -> float:
     if not any_failed:
         return max_minutes
@@ -729,6 +741,7 @@ def main():
     batch_size = args.workers
     i = 0
     stopped_early = False
+    pauses = 0
 
     while i < total_dates:
         # Honor a wall-clock budget so the workflow always leaves time to
@@ -743,12 +756,14 @@ def main():
             break
 
         batch = all_dates[i:i + batch_size]
+        batch_errors: List[Optional[str]] = []
 
         # Fetch batch in parallel
         with ThreadPoolExecutor(max_workers=args.workers) as executor:
             futures = {executor.submit(fetch_date_worker, d): d for d in batch}
             for future in as_completed(futures):
                 date_str, jobs, error = future.result()
+                batch_errors.append(error)
 
                 if error:
                     log(f"  ERROR {date_str}: {error}")
@@ -797,6 +812,13 @@ def main():
             dates_since_save = 0
 
         i += batch_size
+
+        if (is_outage(batch_errors, args.workers) and i < total_dates
+                and pauses < OUTAGE_MAX_PAUSES):
+            pauses += 1
+            log(f"  Whole batch got 503; pausing {OUTAGE_PAUSE_SECONDS / 60:.0f} min "
+                f"({pauses} of {OUTAGE_MAX_PAUSES})")
+            time.sleep(OUTAGE_PAUSE_SECONDS)
 
     # Give the dates that errored one more try before the final save.
     if failed_dates:
