@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from repair_help_labels import AFFECTED, is_affected, repair_row, repair_table
-from section_shape import SECTIONS, drift, merge, profile
+from section_shape import SECTIONS, agency_weights, drift, merge, profile
 
 
 def columns(rows):
@@ -57,6 +57,38 @@ class TestDrift:
         b = profile(columns([leaked(clean_row(i)) for i in range(100)]))
         merged = merge([a, b])
         assert abs(merged["majorDuties"]["first"]["Help"] - 0.25) < 1e-9
+
+
+def agency_row(agency, i):
+    row = clean_row(i)
+    if agency != "VA":
+        row["requiredDocuments"] = f"The documents for {i} the overall rating."
+    return row
+
+
+class TestAgencyMix:
+    base = ["VA"] * 400 + ["ARMY"] * 600
+
+    def found(self, batch, rows=None):
+        old = columns([agency_row(a, i) for i, a in enumerate(self.base)])
+        new = columns(rows or [agency_row(a, i) for i, a in enumerate(batch)])
+        return drift(profile(new), profile(old, agency_weights(self.base, batch)))
+
+    def test_fewer_postings_from_one_agency_is_quiet(self):
+        batch = ["VA"] * 30 + ["ARMY"] * 370
+        new = columns([agency_row(a, i) for i, a in enumerate(batch)])
+        old = columns([agency_row(a, i) for i, a in enumerate(self.base)])
+        assert drift(profile(new), profile(old))  # unweighted, this alerts
+        assert self.found(batch) == []
+
+    def test_a_leak_still_shows_through_the_weighting(self):
+        batch = ["VA"] * 30 + ["ARMY"] * 370
+        rows = [leaked(agency_row(a, i)) for i, a in enumerate(batch)]
+        assert any("'Help'" in f for f in self.found(batch, rows))
+
+    def test_an_agency_new_to_the_baseline_counts_as_the_whole_of_it(self):
+        weights = agency_weights(self.base, ["NASA"] * 100)
+        assert len(set(weights)) == 1 and abs(sum(weights) - 100) < 1e-9
 
 
 class TestRepair:

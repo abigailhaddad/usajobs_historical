@@ -25,6 +25,13 @@ leaving the page), 2025-10 and 2026-09, and is quiet for the eleven months
 between. Each of those is a real change in what the announcements say or how
 the page is built.
 
+Agencies open and close sections their own way, so a batch's mix of agencies
+moves these shares by itself. VA starts over 90% of requiredDocuments with
+"To"; two Monday batches with few VA postings (2026-11-30, 2026-12-07) fell
+more than 20 points on that alone. The publish therefore weights the baseline
+to the new postings' agency mix (agency_weights). The --check command below
+compares whole months and does not weight.
+
     python section_shape.py --check 2026-09 --against 2026-08
 """
 
@@ -50,25 +57,39 @@ def ends(value):
     return words[0], " ".join(words[-3:])
 
 
-def profile(columns):
+def agency_weights(baseline, current):
+    """A weight for each baseline row, so the baseline has the current batch's
+    mix of agencies. Both arguments are one agency code per row. Current rows
+    from an agency the baseline lacks are matched by the baseline as a whole."""
+    have, want = Counter(baseline), Counter(current)
+    if not have:
+        return []
+    unmatched = sum(n for agency, n in want.items() if agency not in have)
+    return [want[a] / have[a] + unmatched / len(baseline) for a in baseline]
+
+
+def profile(columns, weights=None):
     """{section: {"n", "first": {word: share}, "last": {words: share}}} from
     {section: [values]}. Empty values are not counted; a section that stops
-    parsing is the fill-rate check's job."""
+    parsing is the fill-rate check's job. weights, one per row, change the
+    shares but not n."""
     out = {}
     for section in SECTIONS:
-        first, last, n = Counter(), Counter(), 0
-        for value in columns.get(section, []):
+        first, last, n, total = Counter(), Counter(), 0, 0
+        for i, value in enumerate(columns.get(section, [])):
             # Missing sections arrive as None, or NaN by way of pandas.
             if not isinstance(value, str) or not value.strip():
                 continue
             a, b = ends(value)
-            first[a] += 1
-            last[b] += 1
+            weight = 1 if weights is None else weights[i]
+            first[a] += weight
+            last[b] += weight
             n += 1
+            total += weight
         out[section] = {
             "n": n,
-            "first": {k: c / n for k, c in first.most_common(TOP)} if n else {},
-            "last": {k: c / n for k, c in last.most_common(TOP)} if n else {},
+            "first": {k: c / total for k, c in first.most_common(TOP)} if total else {},
+            "last": {k: c / total for k, c in last.most_common(TOP)} if total else {},
         }
     return out
 
