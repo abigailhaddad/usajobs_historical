@@ -1,0 +1,119 @@
+name: Republish Dataset Months
+
+# One-off, manual. Rebuilds chosen month files on the Hugging Face dataset from
+# the historical mirror in R2, using the dataset's own announcement text.
+#
+# Written for the split list columns: some historical_jobs files hold
+# hiringPaths / jobCategories / positionLocations in HiringPaths for some rows
+# and in a second, case-colliding column (duckdb's hiringpaths_1) for others.
+# The publisher used to take one column per file, so these months went out
+# with those fields NULL where the data sat in the other column:
+#   2025-11 (8,236 rows), 2025-12 (13,763), 2018-10 (1,245),
+#   2020-06 (161), 2020-09 (733), plus single rows in a few other months.
+# resolve_list_columns now COALESCEs them.
+#
+# Run it once without `apply` and read the before/after counts in the log,
+# then again with `apply`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Months to republish (YYYY-MM, space-separated)"
+        type: string
+        default: "2025-11 2025-12 2018-10 2020-06 2020-09"
+      apply:
+        description: "Publish. Unticked, it only builds and reports."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Same group as the daily update, which also publishes to the dataset.
+concurrency:
+  group: usajobs-r2-data-write
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  republish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        lfs: false
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install boto3 pytest huggingface_hub
+
+    - name: Test the publisher
+      run: python -m pytest scripts/tests/test_publish_hf.py -q
+
+    - name: Download the historical files these months need from R2
+      env:
+        R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+        R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+        MONTHS: ${{ inputs.months }}
+      run: |
+        python3 -c "
+        import boto3, os
+        s3 = boto3.client('s3',
+            endpoint_url=os.environ['R2_ENDPOINT_URL'],
+            aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],
+            aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'])
+        os.makedirs('data', exist_ok=True)
+        for y in sorted({m[:4] for m in os.environ['MONTHS'].split()}):
+            key = f'data/historical_jobs_{y}.parquet'
+            print(f'Downloading {key}')
+            s3.download_file('usajobs-data', key, key)
+        "
+
+    - name: Build each month (dry run) and compare with what is published
+      env:
+        HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        MONTHS: ${{ inputs.months }}
+      run: |
+        for m in $MONTHS; do
+          echo "::group::dry run $m"
+          python scripts/publish_to_huggingface.py --year ${m:0:4} --month $m \
+            --refresh-all --no-extract --dry-run
+          echo "::endgroup::"
+          python3 - "$m" <<'EOF'
+        import sys, duckdb
+        from huggingface_hub import hf_hub_download
+        m = sys.argv[1]
+        f = f"data/{m.replace('-', '_')}.parquet"
+        old = hf_hub_download("abigailhaddad/usajobs-scraping", f, repo_type="dataset")
+        new = f"build/hf/{f}"
+        q = ("SELECT count(*), count(hiringPaths), count(jobCategories), "
+             "count(positionLocations) FROM read_parquet('{}')")
+        for label, p in (("published", old), ("rebuilt", new)):
+            n, hp, jc, pl = duckdb.sql(q.format(p)).fetchall()[0]
+            print(f"{m} {label:9}: rows {n:,}  hiringPaths {hp:,}  "
+                  f"jobCategories {jc:,}  positionLocations {pl:,}")
+        EOF
+        done
+
+    - name: Publish
+      if: inputs.apply
+      env:
+        HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        MONTHS: ${{ inputs.months }}
+      run: |
+        for m in $MONTHS; do
+          python scripts/publish_to_huggingface.py --year ${m:0:4} --month $m \
+            --refresh-all --no-extract
+        done

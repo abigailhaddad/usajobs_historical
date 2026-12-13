@@ -302,10 +302,23 @@ class TestResolveListColumns:
             "hiringpaths": (pa.string(), [None, None, "x"])})
         con = duckdb.connect()
         picked = resolve_list_columns(con, path)["hiringPaths"]
-        assert picked == "h.HiringPaths"
+        assert picked == "COALESCE(h.HiringPaths, h.hiringpaths_1)"
         got = con.execute(
             f"SELECT {picked} FROM read_parquet('{path}') h").fetchall()
         assert [r[0] for r in got] == ["a", "b", "c"]
+
+    def test_the_2025_shape_keeps_rows_from_both_columns(self, tmp_path):
+        # 2025: HiringPaths holds January-October, hiringpaths_1 holds
+        # November-December. Picking one column published 22,083 NULLs.
+        import duckdb, pyarrow as pa
+        path = self._mirror(tmp_path, {
+            "HiringPaths": (pa.string(), ["a", "b", "c", None, None]),
+            "hiringpaths": (pa.string(), [None, None, None, "d", "e"])})
+        con = duckdb.connect()
+        picked = resolve_list_columns(con, path)["hiringPaths"]
+        got = con.execute(
+            f"SELECT {picked} FROM read_parquet('{path}') h").fetchall()
+        assert [r[0] for r in got] == ["a", "b", "c", "d", "e"]
 
     def test_the_2026_shape_picks_the_suffixed_one(self, tmp_path):
         # Here the capitalised column is the empty one, so the suffixed form

@@ -82,9 +82,9 @@ _LIST_COLUMNS = {
 
 
 def resolve_list_columns(con, hist_path):
-    """Pick the column that actually holds each list field in this file.
+    """Find the columns that actually hold each list field in this file.
 
-    Chosen by which candidate has the most non-null values, because nothing
+    Ranked by how many non-null values each candidate has, because nothing
     about the name is a reliable signal. Two earlier rules both failed:
 
       hardcoding `hiringpaths_1`   crashed on 2019, which has no such column
@@ -100,20 +100,34 @@ def resolve_list_columns(con, hist_path):
     carries two columns differing only in case, SQL identifiers are
     case-insensitive, and duckdb exposes the second as `hiringpaths_1`. Reading
     pyarrow's names and emitting them into SQL binds to the wrong one.
+
+    One file can also hold the field in *both* columns on different rows: the
+    2025 mirror has HiringPaths for January-October (146,274 rows) and
+    hiringpaths_1 for November-December (22,083). Picking a single column per
+    file published those 22,083 rows as NULL, so every populated candidate is
+    kept and COALESCEd per row, fullest first. Measured on the 2013-2026
+    mirror, no row carries two different non-null values, so the order only
+    matters for which name is listed first.
     """
     types = {n: t for n, t, *_ in
              con.execute(f"DESCRIBE SELECT * FROM read_parquet('{hist_path}')").fetchall()}
     out = {}
     for alias, candidates in _LIST_COLUMNS.items():
-        best, best_n = None, 0
+        found = []
         for c in candidates:
             if types.get(c) != "VARCHAR":
                 continue
             n = con.execute(
                 f'SELECT count("{c}") FROM read_parquet(\'{hist_path}\')').fetchone()[0]
-            if n > best_n:
-                best, best_n = c, n
-        out[alias] = f"h.{best}" if best else "CAST(NULL AS VARCHAR)"
+            if n > 0:
+                found.append((n, c))
+        found = [c for _, c in sorted(found, key=lambda x: -x[0])]
+        if not found:
+            out[alias] = "CAST(NULL AS VARCHAR)"
+        elif len(found) == 1:
+            out[alias] = f"h.{found[0]}"
+        else:
+            out[alias] = "COALESCE(" + ", ".join(f"h.{c}" for c in found) + ")"
     return out
 
 
