@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T01:19:19.901546",
-  "total_jobs": 3303467,
+  "generated_at": "2026-12-17T14:55:14.108615",
+  "total_jobs": 3303949,
   "total_fields": 48,
   "field_year": 2025,
   "file_size": "1.1GB",
@@ -99,9 +99,9 @@
     },
     {
       "year": 2026,
-      "total_jobs": 254549,
-      "jobs_opened": 254549,
-      "jobs_closed": 249803,
+      "total_jobs": 255032,
+      "jobs_opened": 255032,
+      "jobs_closed": 250192,
       "coverage": "Current through December 17, 2026"
     }
   ],
@@ -117,7 +117,7 @@
     {
       "field_name": "JobCategories",
       "field_type": "JSON Array",
-      "examples": "[{\"series\": \"0101\"}], [{\"series\": \"6904\"}], [{\"series\": \"0855\"}, {\"series\": \"0854\"}], [{\"series\": \"0850\"}, {\"series\": \"0808\"}, {\"series\": \"0807\"}, {\"series\": \"1301\"}, {\"series\": \"0020\"}, {\"series\": \"0810\"}, {\"series\": \"0801\"}, {\"series\": \"0830\"}] (1818 unique)",
+      "examples": "[{\"series\": \"0810\"}, {\"series\": \"0850\"}, {\"series\": \"0830\"}, {\"series\": \"0808\"}, {\"series\": \"0801\"}], [{\"series\": \"0308\"}], [{\"series\": \"0855\"}, {\"series\": \"0850\"}, {\"series\": \"0830\"}, {\"series\": \"0854\"}, {\"series\": \"1550\"}], [{\"series\": \"0801\"}, {\"series\": \"0855\"}, {\"series\": \"0830\"}, {\"series\": \"0854\"}] (1818 unique)",
       "completeness_percent": 87,
       "completeness_class": "warning",
       "unique_count": 1818
@@ -141,7 +141,7 @@
     {
       "field_name": "agencyLevelSort",
       "field_type": "String",
-      "examples": "Department of Commerce\\Minority Business Development Agency, Department of the Army\\U.S. Army Chemical Materials Activity, Department of the Air Force\\Air Force Historical Research Agency, Pension Benefit Guaranty Corporation (462 unique)",
+      "examples": "Judicial Branch\\Supreme Court of the United States, Department of the Army\\21st Theater Sustainment Command (TSC), Department of Veterans Affairs\\Board of Veterans' Appeals, Department of Veterans Affairs\\Deputy Assistant Secretary for FMBTS (462 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 462
@@ -165,7 +165,7 @@
     {
       "field_name": "announcementNumber",
       "field_type": "String",
-      "examples": "DECA-25-12795831-MP, 12856109, CBTD-12799376-25-DT, CT-12672391-AR-25-015 (166826 unique)",
+      "examples": "CBSV-12744032-25-SRL, MP-25-042-MW, HSJT5988860750R, CBSX-12701328-25-MDQ (166826 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 166826
@@ -173,7 +173,7 @@
     {
       "field_name": "appointmentType",
       "field_type": "String",
-      "examples": "Temporary, Temporary promotion, Agency Employees Only, Recent graduates (13 unique)",
+      "examples": "Permanent, Temporary promotion, ICTAP Only, Temporary (13 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 13
@@ -205,7 +205,7 @@
     {
       "field_name": "hiringAgencyCode",
       "field_type": "String",
-      "examples": "ARAF, IN08, AF3Q, GS14 (444 unique)",
+      "examples": "ARAT, HE11, HE10, DD65 (444 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 444
@@ -213,7 +213,7 @@
     {
       "field_name": "hiringAgencyName",
       "field_type": "String",
-      "examples": "Bonneville Power Administration, District of Columbia Courts, Office of the Chief Financial Officer, Assistant Secretary for Congressional and Intergovernmental Relations (432 unique)",
+      "examples": "Medicaid and CHIP Payment and Access Commission, U.S. Army Data Analysis Center, Secretary of the Navy Offices (SECNAV), Naval Intelligence Command (432 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 432
@@ -221,7 +221,7 @@
     {
       "field_name": "hiringDepartmentCode",
       "field_type": "String",
-      "examples": "GG, MI, HU, OM (95 unique)",
+      "examples": "EE, TC, CI, KS (95 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 95
@@ -229,7 +229,7 @@
     {
       "field_name": "hiringDepartmentName",
       "field_type": "String",
-      "examples": "Department of Transportation, National Foundation on the Arts and the Humanities, Department of the Interior, Department of Health and Human Services (26 unique)",
+      "examples": "Legislative Branch, Department of Commerce, Department of State, Department of Housing and Urban Development (26 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 26
@@ -237,7 +237,7 @@
     {
       "field_name": "hiringSubelementName",
       "field_type": "String",
-      "examples": "DoDEA Europe South, Flight Standards Service, General Aviation Safety Assurance, Div-B, AFG-200, Reno FSDO, WPSD17, VA Eastern Oklahoma Health Care System/Nursing, Specialty, Phoenix Sky Harbor International Airport (PHX) (27131 unique)",
+      "examples": "572 AIRCRAFT MAINT SQ/MXDPA, may be used to fill  like vacancies at Hill, AFB., The supervisor for this position is  MSG Mahoney., DHA Small Stand-Alone Market, Army Health Clinic Guthrie, Family Medicine, Tennessee Valley HCS | Service: Surgical Care - Urology (27131 unique)",
       "completeness_percent": 73,
       "completeness_class": "warning",
       "unique_count": 27131
@@ -245,7 +245,7 @@
     {
       "field_name": "hiringpaths",
       "field_type": "JSON Array",
-      "examples": "[{\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"National Guard and reserves\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Recent graduates\"}, {\"hiringPath\": \"Land and base management\"}], [{\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}], [{\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Family of overseas employees\"}], [{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}] (666 unique)",
+      "examples": "[{\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}], [{\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}], [{\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}], [{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Recent graduates\"}] (666 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 666
@@ -253,7 +253,7 @@
     {
       "field_name": "inserted_at",
       "field_type": "String",
-      "examples": "2025-09-19T23:53:07.135228, 2025-09-19T23:49:30.642124, 2025-12-19T09:06:00.592629, 2025-10-21T07:08:18.152985 (161982 unique)",
+      "examples": "2026-06-29T04:35:12.360770, 2025-09-19T23:13:38.154660, 2026-06-29T04:35:12.366296, 2025-09-19T23:31:44.019468 (161982 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 161982
@@ -261,7 +261,7 @@
     {
       "field_name": "jobcategories",
       "field_type": "JSON Array",
-      "examples": "[{\"series\": \"7305\"}], [{\"series\": \"6968\"}], [{\"series\": \"0023\"}], [{\"series\": \"1384\"}] (565 unique)",
+      "examples": "[{\"series\": \"2608\"}], [{\"series\": \"0899\"}], [{\"series\": \"6941\"}], [{\"series\": \"0631\"}] (565 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 565
@@ -269,7 +269,7 @@
     {
       "field_name": "last_seen",
       "field_type": "String",
-      "examples": "2025-09-19T23:45:26.010159, 2025-09-19T23:07:31.710334, 2025-09-19T23:49:30.639982, 2025-09-19T23:29:23.097656 (111734 unique)",
+      "examples": "2026-06-29T04:34:35.513041, 2025-09-19T23:11:51.294477, 2025-09-19T23:11:51.306652, 2025-09-19T23:42:56.634857 (111734 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 111734
@@ -277,7 +277,7 @@
     {
       "field_name": "maximumGrade",
       "field_type": "String",
-      "examples": "05, 14, HJ, 24 (117 unique)",
+      "examples": "F, 15, ED, NA (117 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 117
@@ -293,7 +293,7 @@
     {
       "field_name": "minimumGrade",
       "field_type": "String",
-      "examples": "LH, 13, 27, E (116 unique)",
+      "examples": "HL, SL, NA, KJ (116 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 116
@@ -309,7 +309,7 @@
     {
       "field_name": "payScale",
       "field_type": "String",
-      "examples": "NT, CT, VM, AD (163 unique)",
+      "examples": "EE, IP, AL, AA (163 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 163
@@ -317,7 +317,7 @@
     {
       "field_name": "positionCloseDate",
       "field_type": "String",
-      "examples": "2025-08-14, 2025-03-20, 2025-07-04, 2026-10-08 (653 unique)",
+      "examples": "2026-08-29, 2026-02-24, 2026-08-10, 2025-09-18 (653 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 653
@@ -325,7 +325,7 @@
     {
       "field_name": "positionExpireDate",
       "field_type": "String",
-      "examples": "2025-10-30, 2026-01-08, 2026-03-19, 2025-11-07 (583 unique)",
+      "examples": "2025-05-25, 2025-10-18, 2025-02-17, 2025-12-30 (583 unique)",
       "completeness_percent": 11,
       "completeness_class": "poor",
       "unique_count": 583
@@ -333,7 +333,7 @@
     {
       "field_name": "positionOpenDate",
       "field_type": "String",
-      "examples": "2025-09-07, 2025-06-14, 2025-09-12, 2025-03-24 (363 unique)",
+      "examples": "2025-06-06, 2025-02-01, 2025-10-07, 2025-08-07 (363 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 363
@@ -349,7 +349,7 @@
     {
       "field_name": "positionTitle",
       "field_type": "String",
-      "examples": "Advanced Practice Nurse (Specialty Care Gastroenterology), Program Specialist ( External Affairs Officer), Registered Nurse- Surgical Intensive Care Unit (SICU), Physician-Clinical Director of Whole Health (44482 unique)",
+      "examples": "Nurse (Clinical/Perioperative), Nurse Practitioner- Interventional Radiology (IR), IT Specialist (DATAMGT), INVENTORY  CONTROL ASST NF2* (44482 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 44482
@@ -357,7 +357,7 @@
     {
       "field_name": "positionlocations",
       "field_type": "JSON Array",
-      "examples": "[{\"positionLocationCity\": \"Eugene\", \"positionLocationState\": \"Oregon\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Roseburg\", \"positionLocationState\": \"Oregon\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Corona\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Naval Air Station Oceana\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Broward County\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Key West\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Miami\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Naval Facilities Engineering Command, Atlantic\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}] (3071 unique)",
+      "examples": "[{\"positionLocationCity\": \"Eielson AFB\", \"positionLocationState\": \"Alaska\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Elmendorf AFB\", \"positionLocationState\": \"Alaska\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Luke AFB\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Travis AFB\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Buckley AFB\", \"positionLocationState\": \"Colorado\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Peterson AFB\", \"positionLocationState\": \"Colorado\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cape Canaveral AFS\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Eglin AFB\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Patrick AFB\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tyndall AFB\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Dobbins AFB\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Moody AFB\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Robins AFB\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mountain Home AFB\", \"positionLocationState\": \"Idaho\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Scott AFB\", \"positionLocationState\": \"Illinois\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"McConnell AFB\", \"positionLocationState\": \"Kansas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Barksdale AFB\", \"positionLocationState\": \"Louisiana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hill AFB\", \"positionLocationState\": \"Utah\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Langley AFB\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Offutt AFB\", \"positionLocationState\": \"Nebraska\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lakehurst\", \"positionLocationState\": \"New Jersey\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cannon AFB\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kirtland AFB\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Nellis AFB\", \"positionLocationState\": \"Nevada\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Niagara Falls\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wright-Patterson AFB\", \"positionLocationState\": \"Ohio\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Altus AFB\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Shaw AFB\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kelly AFB\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lackland AFB\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Laughlin AFB\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Randolph AFB\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Tuskegee\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"San Angelo\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Bahrain\", \"positionLocationState\": null, \"positionLocationCountry\": \"Bahrain\"}] (3071 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 3071
@@ -365,7 +365,7 @@
     {
       "field_name": "priorListings",
       "field_type": "JSON Array",
-      "examples": "[{\"positionOpenDate\": \"2025-10-23\", \"positionCloseDate\": \"2025-11-03\", \"positionOpeningStatus\": \"Job closed\", \"announcementNumber\": \"CBSR-12816650-26-AG\", \"positionTitle\": \"Physician- Primary Care\"}], [{\"positionOpenDate\": \"2025-11-07\", \"positionCloseDate\": \"2025-11-18\", \"positionOpeningStatus\": \"Candidate selected\", \"announcementNumber\": \"CBTC-12821682-26-MM\", \"positionTitle\": \"Logistics Management Specialist\"}], [{\"positionOpenDate\": \"2024-07-10\", \"positionCloseDate\": \"2025-07-09\", \"positionOpeningStatus\": \"Accepting applications\", \"announcementNumber\": \"IHS-24-GP-12470843-ESEP/MP\", \"positionTitle\": \"Respiratory Therapist\"}], [{\"positionOpenDate\": \"2025-10-10\", \"positionCloseDate\": \"2025-10-20\", \"positionOpeningStatus\": \"Job canceled\", \"announcementNumber\": \"CBST-12802796-25-ST\", \"positionTitle\": \"Health Technician - Monitor Technician\"}] (307 unique)",
+      "examples": "[{\"positionOpenDate\": \"2024-12-11\", \"positionCloseDate\": \"2024-12-26\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"IHS-25-GP-12639431-ESEP/MP\", \"positionTitle\": \"Purchasing Agent\"}], [{\"positionOpenDate\": \"2024-08-14\", \"positionCloseDate\": \"2025-08-13\", \"positionOpeningStatus\": \"Accepting applications\", \"announcementNumber\": \"IHS-24-BJ-12515268-ESEP/MP\", \"positionTitle\": \"Clinical Laboratory Scientist\"}], [{\"positionOpenDate\": \"2025-07-28\", \"positionCloseDate\": \"2025-09-26\", \"positionOpeningStatus\": \"Candidate selected\", \"announcementNumber\": \"CBSY-12779273-25-AW\", \"positionTitle\": \"Nursing Assistant-Acute Care\"}], [{\"positionOpenDate\": \"2025-11-04\", \"positionCloseDate\": \"2025-11-18\", \"positionOpeningStatus\": \"Candidate selected\", \"announcementNumber\": \"CBTC-12827527-26-UF\", \"positionTitle\": \"Emergency Management Specialist\"}] (307 unique)",
       "completeness_percent": 0,
       "completeness_class": "poor",
       "unique_count": 307
@@ -373,7 +373,7 @@
     {
       "field_name": "promotionPotential",
       "field_type": "String",
-      "examples": "30, 20515, 10, 3 (77 unique)",
+      "examples": "23, 43, 40, CM (77 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 77
@@ -437,7 +437,7 @@
     {
       "field_name": "totalOpenings",
       "field_type": "String",
-      "examples": "129, 41, 45, 3 (90 unique)",
+      "examples": "113, 129, FEw, 18 (90 unique)",
       "completeness_percent": 89,
       "completeness_class": "warning",
       "unique_count": 90
