@@ -102,7 +102,7 @@
     <div class="container">
         <h1>USAJobs Historical API Data</h1>
 
-        <p><strong>Data collection last run: 2026-12-17</strong></p>
+        <p><strong>Data collection last run: 2026-12-19</strong></p>
         <p><strong>⚠️ This is not an official USAJobs project</strong></p>
 
         <div class="stats" style="background: #d4edda; border-left: 4px solid #28a745; margin-bottom: 20px;">
@@ -120,7 +120,7 @@
             </ul>
         </div>
         <div class="stats">
-            <strong>Dataset:</strong> 3,303,949 total job postings | <strong>Coverage:</strong> 2013-2026 | <strong>Files:</strong> 1.1GB total | <strong>Storage:</strong> Cloudflare R2 | <strong>Source:</strong> USAJobs Historical + Current APIs with field rationalization and deduplication
+            <strong>Dataset:</strong> 3,305,769 total job postings | <strong>Coverage:</strong> 2013-2026 | <strong>Files:</strong> 1.1GB total | <strong>Storage:</strong> Cloudflare R2 | <strong>Source:</strong> USAJobs Historical + Current APIs with field rationalization and deduplication
         </div>
 
         <h2>Table of Contents</h2>
@@ -155,7 +155,7 @@
                 <tr><td>2023</td><td>454,645</td><td>434,521</td><td>✅ Complete year</td></tr>
                 <tr><td>2024</td><td>367,079</td><td>352,261</td><td>✅ Complete year</td></tr>
                 <tr><td>2025</td><td>168,516</td><td>161,154</td><td>✅ Complete year</td></tr>
-                <tr><td>2026</td><td>255,032</td><td>250,192</td><td>Current through December 17, 2026</td></tr>
+                <tr><td>2026</td><td>256,852</td><td>251,440</td><td>Current through December 19, 2026</td></tr>
             </tbody>
         </table>
 
@@ -180,7 +180,7 @@
                 <tr>
                     <td><code class="field-name">JobCategories</code></td>
                     <td>JSON Array</td>
-                    <td class="examples">[{"series": "0810"}, {"series": "0850"}, {"series": "0830"}, {"series": "0808"}, {"series": "0801"}], [{"series": "0308"}], [{"series": "0855"}, {"series": "0850"}, {"series": "0830"}, {"series": "0854"}, {"series": "1550"}], [{"series": "0801"}, {"series": "0855"}, {"series": "0830"}, {"series": "0854"}] (1818 unique)</td>
+                    <td class="examples">[{"series": "1501"}, {"series": "1550"}, {"series": "0801"}, {"series": "1515"}, {"series": "1301"}], [{"series": "1301"}, {"series": "1340"}], [{"series": "0819"}, {"series": "1301"}, {"series": "1350"}], [{"series": "1710"}] (1818 unique)</td>
                     <td class="completeness warning">87%</td>
                 </tr>
                 <tr>
@@ -198,7 +198,7 @@
                 <tr>
                     <td><code class="field-name">agencyLevelSort</code></td>
                     <td>String</td>
-                    <td class="examples">Judicial Branch\Supreme Court of the United States, Department of the Army\21st Theater Sustainment Command (TSC), Department of Veterans Affairs\Board of Veterans' Appeals, Department of Veterans Affairs\Deputy Assistant Secretary for FMBTS (462 unique)</td>
+                    <td class="examples">Department of the Army\U.S. Army Forces Command, Department of the Army\Army Tank-Automotive and Armament Command (TACOM), Postal Regulatory Commission, Department of the Navy\U.S. Marine Corps (462 unique)</td>
                     <td class="completeness good">99%</td>
                 </tr>
                 <tr>
@@ -216,13 +216,13 @@
                 <tr>
                     <td><code class="field-name">announcementNumber</code></td>
                     <td>String</td>
-                    <td class="examples">CBSV-12744032-25-SRL, MP-25-042-MW, HSJT5988860750R, CBSX-12701328-25-MDQ (166826 unique)</td>
+                    <td class="examples">FAI-25-891124-12699442-I, O3NAFDU-25-12833227, DECA-25-12766534-DH, NDU-25-12686402-EN (166825 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">appointmentType</code></td>
                     <td>String</td>
-                    <td class="examples">Permanent, Temporary promotion, ICTAP Only, Temporary (13 unique)</td>
+                    <td class="examples">Agency Employees Only, Multiple, Detail, Internships (13 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
@@ -246,61 +246,61 @@
                 <tr>
                     <td><code class="field-name">hiringAgencyCode</code></td>
                     <td>String</td>
-                    <td class="examples">ARAT, HE11, HE10, DD65 (444 unique)</td>
+                    <td class="examples">ARFB, AF06, AFNG, EC00 (444 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">hiringAgencyName</code></td>
                     <td>String</td>
-                    <td class="examples">Medicaid and CHIP Payment and Access Commission, U.S. Army Data Analysis Center, Secretary of the Navy Offices (SECNAV), Naval Intelligence Command (432 unique)</td>
+                    <td class="examples">Maritime Administration, Office of the Secretary of the Interior, U.S. Pacific Fleet, Agriculture, Office of the Chief Financial Officer (432 unique)</td>
                     <td class="completeness good">99%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">hiringDepartmentCode</code></td>
                     <td>String</td>
-                    <td class="examples">EE, TC, CI, KS (95 unique)</td>
+                    <td class="examples">CT, ZG, CI, OM (95 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">hiringDepartmentName</code></td>
                     <td>String</td>
-                    <td class="examples">Legislative Branch, Department of Commerce, Department of State, Department of Housing and Urban Development (26 unique)</td>
+                    <td class="examples">Department of Justice, Department of Homeland Security, Department of Housing and Urban Development, Other Agencies and Independent Organizations (26 unique)</td>
                     <td class="completeness good">99%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">hiringSubelementName</code></td>
                     <td>String</td>
-                    <td class="examples">572 AIRCRAFT MAINT SQ/MXDPA, may be used to fill  like vacancies at Hill, AFB., The supervisor for this position is  MSG Mahoney., DHA Small Stand-Alone Market, Army Health Clinic Guthrie, Family Medicine, Tennessee Valley HCS | Service: Surgical Care - Urology (27131 unique)</td>
+                    <td class="examples">Civilian Talent Readiness Directorate, Canaveral National Seashore, I Corps Senior Command  Augmentation, G-8 Resource Management Program & Budget Division, Office of Field Operations, Dallas TX FO, Houston TX FO, El Paso TX FO, Rio Grande Valley FO (27131 unique)</td>
                     <td class="completeness warning">73%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">hiringpaths</code></td>
                     <td>JSON Array</td>
-                    <td class="examples">[{"hiringPath": "Federal employees - Competitive service"}, {"hiringPath": "Federal employees - Excepted service"}, {"hiringPath": "Internal to an agency"}, {"hiringPath": "Career transition (CTAP, ICTAP, RPL)"}, {"hiringPath": "Land and base management"}, {"hiringPath": "Family of overseas employees"}, {"hiringPath": "Veterans"}, {"hiringPath": "Individuals with disabilities"}, {"hiringPath": "Military spouses"}, {"hiringPath": "Peace Corps & AmeriCorps Vista"}], [{"hiringPath": "Veterans"}, {"hiringPath": "Military spouses"}, {"hiringPath": "Career transition (CTAP, ICTAP, RPL)"}, {"hiringPath": "Land and base management"}, {"hiringPath": "Special authorities"}], [{"hiringPath": "Veterans"}, {"hiringPath": "Military spouses"}, {"hiringPath": "Peace Corps & AmeriCorps Vista"}, {"hiringPath": "Family of overseas employees"}, {"hiringPath": "Federal employees - Competitive service"}, {"hiringPath": "Career transition (CTAP, ICTAP, RPL)"}, {"hiringPath": "Land and base management"}], [{"hiringPath": "The public"}, {"hiringPath": "Internal to an agency"}, {"hiringPath": "Recent graduates"}] (666 unique)</td>
+                    <td class="examples">[{"hiringPath": "Veterans"}, {"hiringPath": "Individuals with disabilities"}, {"hiringPath": "Military spouses"}, {"hiringPath": "Students"}, {"hiringPath": "Peace Corps & AmeriCorps Vista"}, {"hiringPath": "Family of overseas employees"}, {"hiringPath": "Federal employees - Competitive service"}, {"hiringPath": "Federal employees - Excepted service"}, {"hiringPath": "Career transition (CTAP, ICTAP, RPL)"}, {"hiringPath": "Recent graduates"}, {"hiringPath": "Land and base management"}, {"hiringPath": "Special authorities"}], [{"hiringPath": "Veterans"}, {"hiringPath": "Individuals with disabilities"}, {"hiringPath": "Military spouses"}, {"hiringPath": "Family of overseas employees"}, {"hiringPath": "Career transition (CTAP, ICTAP, RPL)"}], [{"hiringPath": "Federal employees - Competitive service"}, {"hiringPath": "Federal employees - Excepted service"}, {"hiringPath": "Career transition (CTAP, ICTAP, RPL)"}, {"hiringPath": "Land and base management"}, {"hiringPath": "Veterans"}, {"hiringPath": "Individuals with disabilities"}, {"hiringPath": "Military spouses"}], [{"hiringPath": "Federal employees - Competitive service"}, {"hiringPath": "Federal employees - Excepted service"}, {"hiringPath": "Career transition (CTAP, ICTAP, RPL)"}, {"hiringPath": "Family of overseas employees"}, {"hiringPath": "Military spouses"}] (666 unique)</td>
                     <td class="completeness poor">13%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">inserted_at</code></td>
                     <td>String</td>
-                    <td class="examples">2026-06-29T04:35:12.360770, 2025-09-19T23:13:38.154660, 2026-06-29T04:35:12.366296, 2025-09-19T23:31:44.019468 (161982 unique)</td>
+                    <td class="examples">2025-09-19T23:16:42.141620, 2025-12-19T09:06:00.647927, 2025-09-19T23:15:07.731622, 2025-09-19T23:23:06.172944 (161981 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">jobcategories</code></td>
                     <td>JSON Array</td>
-                    <td class="examples">[{"series": "2608"}], [{"series": "0899"}], [{"series": "6941"}], [{"series": "0631"}] (565 unique)</td>
+                    <td class="examples">[{"series": "4104"}], [{"series": "1881"}], [{"series": "1702"}], [{"series": "6501"}] (565 unique)</td>
                     <td class="completeness poor">13%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">last_seen</code></td>
                     <td>String</td>
-                    <td class="examples">2026-06-29T04:34:35.513041, 2025-09-19T23:11:51.294477, 2025-09-19T23:11:51.306652, 2025-09-19T23:42:56.634857 (111734 unique)</td>
+                    <td class="examples">2025-09-19T23:20:10.676286, 2025-09-19T23:28:32.529269, 2025-09-19T23:51:45.447970, 2025-09-19T23:49:30.648052 (111733 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">maximumGrade</code></td>
                     <td>String</td>
-                    <td class="examples">F, 15, ED, NA (117 unique)</td>
+                    <td class="examples">29, JK, IL, 70 (117 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
@@ -312,7 +312,7 @@
                 <tr>
                     <td><code class="field-name">minimumGrade</code></td>
                     <td>String</td>
-                    <td class="examples">HL, SL, NA, KJ (116 unique)</td>
+                    <td class="examples">KH, 60, EJ, JI (116 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
@@ -324,25 +324,25 @@
                 <tr>
                     <td><code class="field-name">payScale</code></td>
                     <td>String</td>
-                    <td class="examples">EE, IP, AL, AA (163 unique)</td>
+                    <td class="examples">NP, SP, PG, CC (163 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">positionCloseDate</code></td>
                     <td>String</td>
-                    <td class="examples">2026-08-29, 2026-02-24, 2026-08-10, 2025-09-18 (653 unique)</td>
+                    <td class="examples">2026-03-08, 2025-04-28, 2025-05-06, 2026-04-30 (653 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">positionExpireDate</code></td>
                     <td>String</td>
-                    <td class="examples">2025-05-25, 2025-10-18, 2025-02-17, 2025-12-30 (583 unique)</td>
+                    <td class="examples">2025-10-30, 2026-07-30, 2025-01-08, 2024-10-18 (583 unique)</td>
                     <td class="completeness poor">11%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">positionOpenDate</code></td>
                     <td>String</td>
-                    <td class="examples">2025-06-06, 2025-02-01, 2025-10-07, 2025-08-07 (363 unique)</td>
+                    <td class="examples">2025-07-08, 2025-04-16, 2025-04-13, 2025-12-31 (363 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
@@ -354,25 +354,25 @@
                 <tr>
                     <td><code class="field-name">positionTitle</code></td>
                     <td>String</td>
-                    <td class="examples">Nurse (Clinical/Perioperative), Nurse Practitioner- Interventional Radiology (IR), IT Specialist (DATAMGT), INVENTORY  CONTROL ASST NF2* (44482 unique)</td>
+                    <td class="examples">Business Operations Manager, Clinical Dietetic Technician, SUPERVISORY RECREATION SPECIALIST (ARTS & CRAFTS DIRECTOR), Physical Therapist (Clinical Specialist) - Pelvic Floor (44481 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">positionlocations</code></td>
                     <td>JSON Array</td>
-                    <td class="examples">[{"positionLocationCity": "Eielson AFB", "positionLocationState": "Alaska", "positionLocationCountry": "United States"}, {"positionLocationCity": "Elmendorf AFB", "positionLocationState": "Alaska", "positionLocationCountry": "United States"}, {"positionLocationCity": "Luke AFB", "positionLocationState": "Arizona", "positionLocationCountry": "United States"}, {"positionLocationCity": "Travis AFB", "positionLocationState": "California", "positionLocationCountry": "United States"}, {"positionLocationCity": "Buckley AFB", "positionLocationState": "Colorado", "positionLocationCountry": "United States"}, {"positionLocationCity": "Peterson AFB", "positionLocationState": "Colorado", "positionLocationCountry": "United States"}, {"positionLocationCity": "Cape Canaveral AFS", "positionLocationState": "Florida", "positionLocationCountry": "United States"}, {"positionLocationCity": "Eglin AFB", "positionLocationState": "Florida", "positionLocationCountry": "United States"}, {"positionLocationCity": "Patrick AFB", "positionLocationState": "Florida", "positionLocationCountry": "United States"}, {"positionLocationCity": "Tyndall AFB", "positionLocationState": "Florida", "positionLocationCountry": "United States"}, {"positionLocationCity": "Dobbins AFB", "positionLocationState": "Georgia", "positionLocationCountry": "United States"}, {"positionLocationCity": "Moody AFB", "positionLocationState": "Georgia", "positionLocationCountry": "United States"}, {"positionLocationCity": "Robins AFB", "positionLocationState": "Georgia", "positionLocationCountry": "United States"}, {"positionLocationCity": "Mountain Home AFB", "positionLocationState": "Idaho", "positionLocationCountry": "United States"}, {"positionLocationCity": "Scott AFB", "positionLocationState": "Illinois", "positionLocationCountry": "United States"}, {"positionLocationCity": "McConnell AFB", "positionLocationState": "Kansas", "positionLocationCountry": "United States"}, {"positionLocationCity": "Barksdale AFB", "positionLocationState": "Louisiana", "positionLocationCountry": "United States"}, {"positionLocationCity": "Hill AFB", "positionLocationState": "Utah", "positionLocationCountry": "United States"}, {"positionLocationCity": "Langley AFB", "positionLocationState": "Virginia", "positionLocationCountry": "United States"}, {"positionLocationCity": "Offutt AFB", "positionLocationState": "Nebraska", "positionLocationCountry": "United States"}, {"positionLocationCity": "Lakehurst", "positionLocationState": "New Jersey", "positionLocationCountry": "United States"}, {"positionLocationCity": "Cannon AFB", "positionLocationState": "New Mexico", "positionLocationCountry": "United States"}, {"positionLocationCity": "Kirtland AFB", "positionLocationState": "New Mexico", "positionLocationCountry": "United States"}, {"positionLocationCity": "Nellis AFB", "positionLocationState": "Nevada", "positionLocationCountry": "United States"}, {"positionLocationCity": "Niagara Falls", "positionLocationState": "New York", "positionLocationCountry": "United States"}, {"positionLocationCity": "Wright-Patterson AFB", "positionLocationState": "Ohio", "positionLocationCountry": "United States"}, {"positionLocationCity": "Altus AFB", "positionLocationState": "Oklahoma", "positionLocationCountry": "United States"}, {"positionLocationCity": "Shaw AFB", "positionLocationState": "South Carolina", "positionLocationCountry": "United States"}, {"positionLocationCity": "Kelly AFB", "positionLocationState": "Texas", "positionLocationCountry": "United States"}, {"positionLocationCity": "Lackland AFB", "positionLocationState": "Texas", "positionLocationCountry": "United States"}, {"positionLocationCity": "Laughlin AFB", "positionLocationState": "Texas", "positionLocationCountry": "United States"}, {"positionLocationCity": "Randolph AFB", "positionLocationState": "Texas", "positionLocationCountry": "United States"}], [{"positionLocationCity": "Tuskegee", "positionLocationState": "Alabama", "positionLocationCountry": "United States"}], [{"positionLocationCity": "San Angelo", "positionLocationState": "Texas", "positionLocationCountry": "United States"}], [{"positionLocationCity": "Bahrain", "positionLocationState": null, "positionLocationCountry": "Bahrain"}] (3071 unique)</td>
+                    <td class="examples">[{"positionLocationCity": "Albuquerque", "positionLocationState": "New Mexico", "positionLocationCountry": "United States"}, {"positionLocationCity": "Madison", "positionLocationState": "South Dakota", "positionLocationCountry": "United States"}], [{"positionLocationCity": "Tucumcari", "positionLocationState": "New Mexico", "positionLocationCountry": "United States"}], [{"positionLocationCity": "Carroll", "positionLocationState": "Iowa", "positionLocationCountry": "United States"}, {"positionLocationCity": "Des Moines", "positionLocationState": "Iowa", "positionLocationCountry": "United States"}, {"positionLocationCity": "Fort Dodge", "positionLocationState": "Iowa", "positionLocationCountry": "United States"}, {"positionLocationCity": "Knoxville", "positionLocationState": "Iowa", "positionLocationCountry": "United States"}, {"positionLocationCity": "Marshalltown", "positionLocationState": "Iowa", "positionLocationCountry": "United States"}, {"positionLocationCity": "Mason City", "positionLocationState": "Iowa", "positionLocationCountry": "United States"}], [{"positionLocationCity": "Trenton", "positionLocationState": "New Jersey", "positionLocationCountry": "United States"}] (3070 unique)</td>
                     <td class="completeness poor">13%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">priorListings</code></td>
                     <td>JSON Array</td>
-                    <td class="examples">[{"positionOpenDate": "2024-12-11", "positionCloseDate": "2024-12-26", "positionOpeningStatus": "Applications under review", "announcementNumber": "IHS-25-GP-12639431-ESEP/MP", "positionTitle": "Purchasing Agent"}], [{"positionOpenDate": "2024-08-14", "positionCloseDate": "2025-08-13", "positionOpeningStatus": "Accepting applications", "announcementNumber": "IHS-24-BJ-12515268-ESEP/MP", "positionTitle": "Clinical Laboratory Scientist"}], [{"positionOpenDate": "2025-07-28", "positionCloseDate": "2025-09-26", "positionOpeningStatus": "Candidate selected", "announcementNumber": "CBSY-12779273-25-AW", "positionTitle": "Nursing Assistant-Acute Care"}], [{"positionOpenDate": "2025-11-04", "positionCloseDate": "2025-11-18", "positionOpeningStatus": "Candidate selected", "announcementNumber": "CBTC-12827527-26-UF", "positionTitle": "Emergency Management Specialist"}] (307 unique)</td>
+                    <td class="examples">[{"positionOpenDate": "2024-07-12", "positionCloseDate": "2025-07-11", "positionOpeningStatus": "Accepting applications", "announcementNumber": "IHS-24-GP-12478262-DH", "positionTitle": "Advanced Practice Nurse (Nurse Anesthetist - CRNA)"}], [{"positionOpenDate": "2024-10-24", "positionCloseDate": "2024-11-07", "positionOpeningStatus": "Applications under review", "announcementNumber": "IHS-24-GP-12477945-DE", "positionTitle": "Supervisory Mental Health Specialist (Behavioral Health Director)"}], [{"positionOpenDate": "2024-07-30", "positionCloseDate": "2024-12-31", "positionOpeningStatus": "Applications under review", "announcementNumber": "IHS-24-GP-12496828-DH", "positionTitle": "Supervisory Nurse (Specialty Clinics)"}], [{"positionOpenDate": "2024-12-11", "positionCloseDate": "2024-12-24", "positionOpeningStatus": "Applications under review", "announcementNumber": "IHS-25-BI-12606765-ES/MP/DH", "positionTitle": "Nurse (Charge)"}] (307 unique)</td>
                     <td class="completeness poor">0%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">promotionPotential</code></td>
                     <td>String</td>
-                    <td class="examples">23, 43, 40, CM (77 unique)</td>
+                    <td class="examples">na, HS5, PB3, OC (77 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
@@ -420,7 +420,7 @@
                 <tr>
                     <td><code class="field-name">totalOpenings</code></td>
                     <td>String</td>
-                    <td class="examples">113, 129, FEw, 18 (90 unique)</td>
+                    <td class="examples">36, 48, 150, 50 (90 unique)</td>
                     <td class="completeness warning">89%</td>
                 </tr>
                 <tr>
@@ -432,13 +432,13 @@
                 <tr>
                     <td><code class="field-name">usajobsControlNumber</code></td>
                     <td>Integer</td>
-                    <td class="examples">555897900, 768200900, 770635000 (168190 unique)</td>
+                    <td class="examples">555897900, 768200900, 770635000 (168189 unique)</td>
                     <td class="completeness good">100%</td>
                 </tr>
                 <tr>
                     <td><code class="field-name">usajobs_control_number</code></td>
                     <td>String</td>
-                    <td class="examples">555897900, 768200900, 770635000 (161962 unique)</td>
+                    <td class="examples">555897900, 768200900, 770635000 (161961 unique)</td>
                     <td class="completeness good">96%</td>
                 </tr>
                 <tr>
