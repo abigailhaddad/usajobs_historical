@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-20T13:57:46.722001",
-  "total_jobs": 3305773,
+  "generated_at": "2026-12-21T17:23:41.739246",
+  "total_jobs": 3306473,
   "total_fields": 48,
   "field_year": 2025,
   "file_size": "1.1GB",
-  "latest_job_date": "2026-12-20",
+  "latest_job_date": "2026-12-21",
   "data_coverage": [
     {
       "year": 2013,
@@ -99,10 +99,10 @@
     },
     {
       "year": 2026,
-      "total_jobs": 256856,
-      "jobs_opened": 256856,
-      "jobs_closed": 251456,
-      "coverage": "Current through December 20, 2026"
+      "total_jobs": 257556,
+      "jobs_opened": 257556,
+      "jobs_closed": 251850,
+      "coverage": "Current through December 21, 2026"
     }
   ],
   "all_fields": [
@@ -117,7 +117,7 @@
     {
       "field_name": "JobCategories",
       "field_type": "JSON Array",
-      "examples": "[{\"series\": \"0807\"}, {\"series\": \"0810\"}, {\"series\": \"0830\"}, {\"series\": \"0808\"}, {\"series\": \"0819\"}, {\"series\": \"0801\"}], [{\"series\": \"0486\"}, {\"series\": \"0482\"}, {\"series\": \"0810\"}, {\"series\": \"0807\"}, {\"series\": \"0819\"}, {\"series\": \"0401\"}, {\"series\": \"0193\"}, {\"series\": \"0020\"}], [{\"series\": \"0189\"}], [{\"series\": \"0801\"}, {\"series\": \"1310\"}, {\"series\": \"1550\"}] (1818 unique)",
+      "examples": "[{\"series\": \"0930\"}], [{\"series\": \"0801\"}, {\"series\": \"0896\"}, {\"series\": \"1515\"}], [{\"series\": \"0801\"}, {\"series\": \"1310\"}, {\"series\": \"1550\"}, {\"series\": \"1515\"}, {\"series\": \"1520\"}], [{\"series\": \"0810\"}, {\"series\": \"0819\"}, {\"series\": \"0808\"}, {\"series\": \"0830\"}, {\"series\": \"0850\"}] (1818 unique)",
       "completeness_percent": 87,
       "completeness_class": "warning",
       "unique_count": 1818
@@ -141,7 +141,7 @@
     {
       "field_name": "agencyLevelSort",
       "field_type": "String",
-      "examples": "Department of Veterans Affairs\\Executive Director, Office of Acquisition and Logistics, Department of Veterans Affairs\\Office of the Secretary, Department of the Army\\Joint Services and Activities Supported by the Office, Secretary of the Army, Department of Veterans Affairs\\Dep Asst Sec for Emergency Mgt & Resilience (462 unique)",
+      "examples": "Farm Credit Administration, Department of the Army\\U.S. Military Academy, Department of Veterans Affairs\\Office of the Secretary, Department of the Air Force\\Air Force Legal Operations Agency (462 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 462
@@ -165,7 +165,7 @@
     {
       "field_name": "announcementNumber",
       "field_type": "String",
-      "examples": "CBSY-12758910-25-MI, 25-R1SV-12668766-F-PAM, 25-12672472-DNI/MI, CA-12740494-AR-25-307 (166825 unique)",
+      "examples": "MCGM-25-12829610-DHA, 74352, CBCU-12812569-26-HA, CBSY-12817127-26-KW (166825 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 166825
@@ -173,7 +173,7 @@
     {
       "field_name": "appointmentType",
       "field_type": "String",
-      "examples": "Detail, Multiple, Temporary promotion, Term (13 unique)",
+      "examples": "Permanent, Temporary, ICTAP Only, Summer (13 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 13
@@ -205,7 +205,7 @@
     {
       "field_name": "hiringAgencyCode",
       "field_type": "String",
-      "examples": "ARFC, VAAA, AF02, TRAI (444 unique)",
+      "examples": "AF0R, AG02, CM52, AF0J (444 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 444
@@ -213,7 +213,7 @@
     {
       "field_name": "hiringAgencyName",
       "field_type": "String",
-      "examples": "U.S. Army Forces Command, Civilian Protection Center Of Excellence (CP CoE), U.S. Pacific Fleet, Office of Administration (432 unique)",
+      "examples": "Natural Resources Conservation Service, Joint Services and Activities Supported by the Office, Secretary of the Army, Merit Systems Protection Board, Dep Asst Sec for Emergency Mgt & Resilience (432 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 432
@@ -221,7 +221,7 @@
     {
       "field_name": "hiringDepartmentCode",
       "field_type": "String",
-      "examples": "CI, AN, 5L, WH (95 unique)",
+      "examples": "AN, TR, GB, KS (95 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 95
@@ -229,7 +229,7 @@
     {
       "field_name": "hiringDepartmentName",
       "field_type": "String",
-      "examples": "Department of Transportation, National Aeronautics and Space Administration, Judicial Branch, Department of Veterans Affairs (26 unique)",
+      "examples": "Department of Health and Human Services, Department of Energy, Department of Labor, Department of Education (26 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 26
@@ -237,7 +237,7 @@
     {
       "field_name": "hiringSubelementName",
       "field_type": "String",
-      "examples": "DFAS Columbus-Accounting Operations, NAVY MUNITIONS COMMAND PACIFIC EAST ASIA DIVISION, Caregiver Support Program, Pittsburgh VA Healthcare System (27131 unique)",
+      "examples": "DISA OC / DISA Global Field Command, U.S. ARMY GARRISON - POHAKULOA, DIRECTORATE OF EMERGENCY AND SECURITY, Office of the Deputy Commissioner for Budget, Finance and Management (BFM), Fort Eisenhower - Family & Morale, Welfare and Recreation - Business Operations Division (27131 unique)",
       "completeness_percent": 73,
       "completeness_class": "warning",
       "unique_count": 27131
@@ -245,7 +245,7 @@
     {
       "field_name": "hiringpaths",
       "field_type": "JSON Array",
-      "examples": "[{\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Veterans\"}], [{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Recent graduates\"}], [{\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Family of overseas employees\"}], [{\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}] (666 unique)",
+      "examples": "[{\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Family of overseas employees\"}], [{\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}], [{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"National Guard and reserves\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}], [{\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}] (666 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 666
@@ -253,7 +253,7 @@
     {
       "field_name": "inserted_at",
       "field_type": "String",
-      "examples": "2025-09-19T23:54:35.932605, 2025-09-19T23:19:20.065528, 2025-09-19T23:11:51.277275, 2025-09-19T23:54:35.955014 (161981 unique)",
+      "examples": "2025-09-19T23:48:20.044213, 2025-09-19T23:44:10.383995, 2025-09-19T23:10:31.424150, 2025-09-19T23:24:00.594292 (161981 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 161981
@@ -261,7 +261,7 @@
     {
       "field_name": "jobcategories",
       "field_type": "JSON Array",
-      "examples": "[{\"series\": \"2610\"}], [{\"series\": \"0850\"}], [{\"series\": \"4352\"}], [{\"series\": \"0308\"}] (565 unique)",
+      "examples": "[{\"series\": \"0801\"}], [{\"series\": \"0854\"}, {\"series\": \"0855\"}, {\"series\": \"1515\"}, {\"series\": \"1550\"}], [{\"series\": \"0415\"}, {\"series\": \"1320\"}], [{\"series\": \"2150\"}] (565 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 565
@@ -269,7 +269,7 @@
     {
       "field_name": "last_seen",
       "field_type": "String",
-      "examples": "2025-09-19T23:27:34.373331, 2025-09-19T23:50:42.604776, 2025-09-19T23:13:38.158850, 2025-09-19T23:33:53.482920 (111733 unique)",
+      "examples": "2025-09-19T23:42:56.631079, 2025-09-19T23:18:00.932785, 2025-09-19T23:07:31.688039, 2025-09-19T23:48:20.040092 (111733 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 111733
@@ -277,7 +277,7 @@
     {
       "field_name": "maximumGrade",
       "field_type": "String",
-      "examples": "17, 35, HH, 9 (117 unique)",
+      "examples": "FJ, ES, LI, L (117 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 117
@@ -293,7 +293,7 @@
     {
       "field_name": "minimumGrade",
       "field_type": "String",
-      "examples": "HJ, 1, 01, LH (116 unique)",
+      "examples": "41, FJ, 5, ED (116 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 116
@@ -309,7 +309,7 @@
     {
       "field_name": "payScale",
       "field_type": "String",
-      "examples": "FD, PT, WG, KX (163 unique)",
+      "examples": "GP, OR, SV, GS (163 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 163
@@ -317,7 +317,7 @@
     {
       "field_name": "positionCloseDate",
       "field_type": "String",
-      "examples": "2026-02-26, 2025-01-30, 2025-06-30, 2025-03-16 (653 unique)",
+      "examples": "2025-08-10, 2026-01-05, 2025-10-04, 2026-10-26 (653 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 653
@@ -325,7 +325,7 @@
     {
       "field_name": "positionExpireDate",
       "field_type": "String",
-      "examples": "2025-04-22, 2025-06-27, 2025-09-19, 2025-07-05 (583 unique)",
+      "examples": "2025-12-29, 2025-01-16, 2026-01-11, 2025-02-05 (583 unique)",
       "completeness_percent": 11,
       "completeness_class": "poor",
       "unique_count": 583
@@ -333,7 +333,7 @@
     {
       "field_name": "positionOpenDate",
       "field_type": "String",
-      "examples": "2025-09-05, 2025-12-07, 2025-06-28, 2025-05-02 (363 unique)",
+      "examples": "2025-03-30, 2025-02-22, 2025-02-05, 2025-01-22 (363 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 363
@@ -349,7 +349,7 @@
     {
       "field_name": "positionTitle",
       "field_type": "String",
-      "examples": "Pharmacy Supervisor (Outpatient), TRAINING SPECIALIST (GENERAL INTELLIGENCE), Social Worker Program Coordinator - Primary Care Mental Health Intergration, Applications Administrator (44481 unique)",
+      "examples": "Meatcutting Supervisor (DUAL), Chief Hospitalist & Director Inpatient Quality, Nursing Assistant - Outpatient, Nurse Manager - Nursing Operations Service - Professional Practice (44481 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 44481
@@ -357,7 +357,7 @@
     {
       "field_name": "positionlocations",
       "field_type": "JSON Array",
-      "examples": "[{\"positionLocationCity\": \"Hines\", \"positionLocationState\": \"Oregon\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Grafenwohr\", \"positionLocationState\": null, \"positionLocationCountry\": \"Germany\"}], [{\"positionLocationCity\": \"Brookline\", \"positionLocationState\": \"Massachusetts\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Concord\", \"positionLocationState\": \"Massachusetts\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Salem\", \"positionLocationState\": \"Massachusetts\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Saugus\", \"positionLocationState\": \"Massachusetts\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Woodstock\", \"positionLocationState\": \"Vermont\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cornish Flat\", \"positionLocationState\": \"New Hampshire\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kinderhook\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Stillwater\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Washington\", \"positionLocationState\": \"District of Columbia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Landover\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}] (3070 unique)",
+      "examples": "[{\"positionLocationCity\": \"San Clemente\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sasebo Naval Base\", \"positionLocationState\": null, \"positionLocationCountry\": \"Japan\"}, {\"positionLocationCity\": \"Camp Casey\", \"positionLocationState\": null, \"positionLocationCountry\": \"South Korea\"}], [{\"positionLocationCity\": \"Durham\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Boyers\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"East Butler\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Philadelphia\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Slippery Rock\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"San Antonio\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"District of Columbia\", \"positionLocationState\": \"District of Columbia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Macon\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kansas City\", \"positionLocationState\": \"Missouri\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Norfolk\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Mayfield\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Greenville\", \"positionLocationState\": \"Illinois\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Butner Federal Correctional Complex\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Gregg Township\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Memphis\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}] (3070 unique)",
       "completeness_percent": 13,
       "completeness_class": "poor",
       "unique_count": 3070
@@ -365,7 +365,7 @@
     {
       "field_name": "priorListings",
       "field_type": "JSON Array",
-      "examples": "[{\"positionOpenDate\": \"2025-09-08\", \"positionCloseDate\": \"2025-09-15\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"25-4Y12796024\", \"positionTitle\": \"Automotive Worker\"}], [{\"positionOpenDate\": \"2025-10-24\", \"positionCloseDate\": \"2026-04-15\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"CAZM-12818521-26-KDJ\", \"positionTitle\": \"Physician (Diagnostic Radiologist) with Recruitment/Relocation Incentive/EDRP\"}], [{\"positionOpenDate\": \"2025-11-07\", \"positionCloseDate\": \"2025-11-26\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"CBTA-12830735-26-RNL\", \"positionTitle\": \"Physical Therapist\"}], [{\"positionOpenDate\": \"2025-10-02\", \"positionCloseDate\": \"2025-10-29\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"CBSX-12806811-25-RCa\", \"positionTitle\": \"Licensed Vocational Nurse - Spinal Cord Injury V2\"}] (307 unique)",
+      "examples": "[{\"positionOpenDate\": \"2025-09-12\", \"positionCloseDate\": \"2025-09-26\", \"positionOpeningStatus\": \"Candidate selected\", \"announcementNumber\": \"DHA-25-12799338-CBXH-JR\", \"positionTitle\": \"Wildland Firefighter - Direct Hire Authority\"}], [{\"positionOpenDate\": \"2025-09-29\", \"positionCloseDate\": \"2025-10-31\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"SCUSPD-202510-EL\", \"positionTitle\": \"Police Officer (Entry-Level) - 50K Recruitment Incentive\"}], [{\"positionOpenDate\": \"2025-09-29\", \"positionCloseDate\": \"2025-10-03\", \"positionOpeningStatus\": \"Job closed\", \"announcementNumber\": \"5X-ARTE-12806293-981990-VH\", \"positionTitle\": \"POWERED SUPPORT SYSTEMS MECHANIC\"}], [{\"positionOpenDate\": \"2025-10-17\", \"positionCloseDate\": \"2026-01-18\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"DECA-26-12819832-OC-DH\", \"positionTitle\": \"Sales Store Checker\"}] (307 unique)",
       "completeness_percent": 0,
       "completeness_class": "poor",
       "unique_count": 307
@@ -373,7 +373,7 @@
     {
       "field_name": "promotionPotential",
       "field_type": "String",
-      "examples": "03, 14, HS5, HS15 (77 unique)",
+      "examples": "PB3, 60, Yes, 23 (77 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 77
@@ -437,7 +437,7 @@
     {
       "field_name": "totalOpenings",
       "field_type": "String",
-      "examples": "Many, 103, 002, 30 (90 unique)",
+      "examples": "23, 35, 27, 36 (90 unique)",
       "completeness_percent": 89,
       "completeness_class": "warning",
       "unique_count": 90
