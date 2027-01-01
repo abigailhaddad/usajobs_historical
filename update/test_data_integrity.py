@@ -540,8 +540,10 @@ def check_historical_monthly_coverage(min_jobs_per_month=2000):
     today = datetime.now()
     all_good = True
 
-    # Load all historical parquets we might need (last 2 calendar years)
-    years_needed = sorted({today.year, today.year - 1})
+    # Load every year the 13-month window below reaches. In January that is
+    # two calendar years back: January 2027 still checks December 2025.
+    oldest_checked = pd.Period(today, freq='M') - 13
+    years_needed = range(oldest_checked.year, today.year + 1)
     dfs = {}
     for yr in years_needed:
         path = f'../data/historical_jobs_{yr}.parquet'
