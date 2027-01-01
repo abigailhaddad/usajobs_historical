@@ -122,11 +122,14 @@ jobs:
         import pyarrow.parquet as pq
 
         missing, empty = [], []
-        current_year = datetime.date.today().year
-        for year in range(2013, current_year + 1):
+        sys.path.insert(0, 'scripts')
+        from parquet_utils import last_required_year
+        today = datetime.date.today()
+        for year in range(2013, today.year + 1):
             path = os.path.join('data', f'historical_jobs_{year}.parquet')
             if not os.path.exists(path):
-                missing.append(path)
+                if year <= last_required_year(today):
+                    missing.append(path)
             elif pq.read_metadata(path).num_rows == 0:
                 empty.append(f'{path} (0 rows)')
 

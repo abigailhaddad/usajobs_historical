@@ -37,9 +37,21 @@ for pandas-based workflows.
 
 import json
 import os
+from datetime import date, timedelta
 from typing import List, Optional
 
 import pandas as pd
+
+# Days into January before the new year's files are required. The year files are
+# split by position open date, so on January 1 there is nothing to put in the new
+# one, and it stays thin for the first week or two.
+NEW_YEAR_GRACE_DAYS = 14
+
+
+def last_required_year(today: date) -> int:
+    """The latest year whose data files must already exist and be full."""
+    return (today - timedelta(days=NEW_YEAR_GRACE_DAYS)).year
+
 
 # The historical API sends hiring paths as "HiringPaths" through 2024 and
 # increasingly as "hiringPaths" from 2025 on; 2026 has only the second. Some
