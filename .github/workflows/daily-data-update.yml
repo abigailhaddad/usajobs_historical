@@ -191,13 +191,17 @@ jobs:
         missing = []
         empty = []
 
-        # Every historical year from 2013 to current year must be present
+        # Every historical year from 2013 on must be present. A year that has
+        # only just started may not have a file yet (see last_required_year).
         import datetime
-        current_year = datetime.date.today().year
-        for year in range(2013, current_year + 1):
+        sys.path.insert(0, 'scripts')
+        from parquet_utils import last_required_year
+        today = datetime.date.today()
+        for year in range(2013, today.year + 1):
             path = os.path.join(data_dir, f'historical_jobs_{year}.parquet')
             if not os.path.exists(path):
-                missing.append(path)
+                if year <= last_required_year(today):
+                    missing.append(path)
             else:
                 rows = pq.read_metadata(path).num_rows
                 if rows == 0:

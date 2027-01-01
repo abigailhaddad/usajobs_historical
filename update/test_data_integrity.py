@@ -16,6 +16,9 @@ import pyarrow.parquet as pq
 from datetime import datetime, timedelta
 import json
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
+from parquet_utils import last_required_year
+
 class Colors:
     GREEN = '\033[92m'
     RED = '\033[91m'
@@ -590,6 +593,14 @@ def run_tests():
     all_passed = True
 
     current_year = datetime.now().year
+    required_year = last_required_year(datetime.now().date())
+
+    def not_due_yet(year, filename):
+        """A just-started year with no file: nothing to check yet."""
+        if year <= required_year or os.path.exists(f'../data/{filename}'):
+            return False
+        print(f"{Colors.YELLOW}⚠️  WARN{Colors.RESET} {filename} not there yet — {year} has only just started")
+        return True
 
     # Test 1: Current data files exist and are valid
     print_header("1. CURRENT DATA FILES")
@@ -599,7 +610,9 @@ def run_tests():
         ('current_jobs_2025.parquet', 100, ['positionTitle'], 'Current jobs 2025'),
     ]
     for year in range(2026, current_year + 1):
-        current_files.append((f'current_jobs_{year}.parquet', 1, ['positionTitle'], f'Current jobs {year}'))
+        filename = f'current_jobs_{year}.parquet'
+        if not not_due_yet(year, filename):
+            current_files.append((filename, 1, ['positionTitle'], f'Current jobs {year}'))
 
     for filename, min_rows, cols, desc in current_files:
         if not check_parquet_file(f'../data/{filename}', min_rows, cols, desc):
@@ -610,7 +623,11 @@ def run_tests():
 
     for year in range(2013, current_year + 1):
         filename = f'historical_jobs_{year}.parquet'
+        if not_due_yet(year, filename):
+            continue
         min_rows = 5 if year < 2015 else 10 if year < 2017 else 1000  # Early years have less data
+        if year > required_year:
+            min_rows = 1  # still filling
         if not check_parquet_file(f'../data/{filename}', min_rows,
                                    ['positionTitle'], f'Historical jobs {year}'):
             all_passed = False
