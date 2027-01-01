@@ -629,16 +629,20 @@ jobs:
         # with every run green. Anything else non-zero means nothing was
         # published at all: a column type that drifted, or a traceback.
         #
-        # Older years the gap-fill added rows to are published after, one at a
-        # time and without --refresh-all: only their months that gained rows
-        # are rebuilt. This job shares usajobs-r2-data-write with the nightly
+        # Last year, and older years the gap-fill added rows to, are published
+        # after, one at a time and without --refresh-all: only their months
+        # that gained rows are rebuilt. Last year is always included because
+        # the daily collection reaches two weeks back, so in early January it
+        # adds December postings without the gap-fill touching them. This job
+        # shares usajobs-r2-data-write with the nightly
         # re-fetch, so the two never rebuild a month at the same time.
         set +e
-        for year in "" $(cat logs/gap_filled_years.txt 2>/dev/null); do
+        last_year=$(( $(date -u +%Y) - 1 ))
+        for year in "" $({ echo "$last_year"; cat logs/gap_filled_years.txt 2>/dev/null; } | sort -ru); do
           if [ -z "$year" ]; then
             python scripts/publish_to_huggingface.py $FIRST
           else
-            echo "Publishing gap-filled rows for $year"
+            echo "Publishing new rows for $year"
             python scripts/publish_to_huggingface.py --year "$year"
           fi
           status=$?
