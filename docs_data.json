@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31T15:53:52.108684",
-  "total_jobs": 3311615,
-  "total_fields": 48,
-  "field_year": 2025,
+  "generated_at": "2027-01-01T02:26:51.382377",
+  "total_jobs": 3311983,
+  "total_fields": 47,
+  "field_year": 2026,
   "file_size": "1.1GB",
-  "latest_job_date": "2026-12-31",
+  "latest_job_date": "2027-01-01",
   "data_coverage": [
     {
       "year": 2013,
@@ -99,41 +99,48 @@
     },
     {
       "year": 2026,
-      "total_jobs": 262698,
-      "jobs_opened": 262698,
+      "total_jobs": 262927,
+      "jobs_opened": 262927,
       "jobs_closed": 252872,
-      "coverage": "Current through December 31, 2026"
+      "coverage": "\u2705 Complete year"
+    },
+    {
+      "year": 2027,
+      "total_jobs": 139,
+      "jobs_opened": 139,
+      "jobs_closed": 139,
+      "coverage": "Current through January 01, 2027"
     }
   ],
   "all_fields": [
     {
       "field_name": "HiringPaths",
-      "field_type": "JSON Array",
-      "examples": "[{\"hiringPath\": \"Custom announcement\"}], [{\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}] (21970 unique combinations)",
-      "completeness_percent": 87,
-      "completeness_class": "warning",
-      "unique_count": 21970
+      "field_type": "String",
+      "examples": "No data",
+      "completeness_percent": 0,
+      "completeness_class": "poor",
+      "unique_count": 0
     },
     {
       "field_name": "JobCategories",
-      "field_type": "JSON Array",
-      "examples": "[{\"series\": \"0830\"}, {\"series\": \"0896\"}, {\"series\": \"0850\"}, {\"series\": \"0801\"}, {\"series\": \"0810\"}], [{\"series\": \"0610\"}, {\"series\": \"0602\"}], [{\"series\": \"1910\"}], [{\"series\": \"0893\"}, {\"series\": \"0801\"}, {\"series\": \"0803\"}, {\"series\": \"0810\"}] (1818 unique)",
-      "completeness_percent": 87,
-      "completeness_class": "warning",
-      "unique_count": 1818
+      "field_type": "String",
+      "examples": "No data",
+      "completeness_percent": 0,
+      "completeness_class": "poor",
+      "unique_count": 0
     },
     {
       "field_name": "PositionLocations",
-      "field_type": "JSON Array",
-      "examples": "[{\"positionLocationCity\": \"State College\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Selinsgrove\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Altoona\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Du Bois\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Washington\", \"positionLocationState\": \"District of Columbia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Norristown\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Martinsville\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"New Kensington\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Charlotte Hall\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lewistown\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Towanda\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Welch\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Parkersburg\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Logan\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wilkes Barre\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Abingdon\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Richmond\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Ambridge\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hazleton\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rockville\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Arlington\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greenbelt\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Seven Fields\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Winchester\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Staunton\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Covington\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bluefield\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Petersburg\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pittsburgh\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Camp Springs\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Norfolk\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Newport News\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Meadville\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mount Lebanon\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wheeling\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Glen Burnie\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cumberland\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Huntington\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wytheville\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Annapolis\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Chambersburg\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"East Stroudsburg\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Charlottesville\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Martinsburg\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Philadelphia\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Culpeper\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Westminster\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Salisbury\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Virginia Beach\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Petersburg\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lynchburg\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Washington\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Towson\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Uniontown\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Elkton\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fairfax\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Columbia\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bristol\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fairmont\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"South Boston\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Silver Spring\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lancaster\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Roanoke\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wise\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Johnstown\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Elkins\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Chester\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fredericksburg\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Harrisburg\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"York\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Frederick\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Upper Darby\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Accomac\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Dover\", \"positionLocationState\": \"Delaware\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Farmville\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greensburg\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Charleston\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Butler\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Indiana\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Carlisle\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Scranton\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"New Castle\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Harrisonburg\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Owings Mills\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Saint Albans\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bloomsburg\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kittanning\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Portsmouth\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Allentown\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Limerick\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Morgantown\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Chesterfield\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rostraver\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Baltimore\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Danville\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Williamsport\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hampton\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Manassas\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Erie\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Suffolk\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Williamson\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Beckley\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lebanon\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lewes\", \"positionLocationState\": \"Delaware\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wilmington\", \"positionLocationState\": \"Delaware\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Monroeville\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"McKeesport\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Alexandria\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cambridge\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Clarksburg\", \"positionLocationState\": \"West Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cranberry\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fairless Hills\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Easton\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sharon\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bethlehem\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hagerstown\", \"positionLocationState\": \"Maryland\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Elkins Park\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"West Chester\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pottsville\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Reading\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Union City\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Winston-Salem\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Naples\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Jasper\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Jacksboro\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Vero Beach\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Port Orange\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greenwood\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Jackson\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Memphis\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wilkesboro\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bowling Green\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hickory\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sebring\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Salisbury\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Corbin\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Columbus\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Jacksonville\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Seffner\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Goldsboro\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Gastonia\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hialeah\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Danville\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Port Charlotte\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Owensboro\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kinston\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Columbus\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Concord\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tuscaloosa\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Elizabeth City\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Venice\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sarasota\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wilmington\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bradenton\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greenville\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Harlan\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Albertville\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Murfreesboro\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Prestonsburg\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Ashland\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hernando\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mobile\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Statesville\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Clearwater\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Myers\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rockingham\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Dothan\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Toccoa\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Marianna\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tupelo\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pensacola\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Warner Robins\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Florence\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cullman\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Saint Petersburg\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hazard\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Dalton\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Charlotte\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Morristown\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Knoxville\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Lauderdale\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Alexander City\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Durham\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cleveland\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"West Palm Beach\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Montgomery\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Dade City\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Vicksburg\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Melbourne\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cookeville\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rock Hill\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Margate\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Dyersburg\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Florence\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Statesboro\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Johnson City\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Henderson\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Valdosta\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Campbellsville\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Leesburg\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Natchez\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Norcross\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Gallatin\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Boca Raton\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Beaufort\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Waycross\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Whiteville\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Orlando\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Andalusia\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Franklin\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Madison\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Newnan\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Walterboro\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Gainesville\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Savannah\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Jackson\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Deland\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Henderson\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hendersonville\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Selma\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Winder\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Decatur\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Asheville\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Madisonville\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cocoa\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Gulfport\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Smithfield\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bessemer\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Saint Augustine\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greensboro\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hattiesburg\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kennesaw\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Elizabethtown\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Shelby\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Camden\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Gadsden\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Brookhaven\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wilson\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sanford\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lake Mary\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Birmingham\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Oak Ridge\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mount Airy\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Meridian\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Macon\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tampa\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Walton Beach\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lawrenceburg\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Raleigh\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fairhope\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kingsport\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Macon\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Athens\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Somerset\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rome\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Richmond\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sumter\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Athens\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Middlesboro\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kissimmee\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Columbia\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Florence\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Spartanburg\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Huntsville\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cleveland\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Clarksdale\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lumberton\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greeneville\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Brunswick\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"McMinnville\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Paducah\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fayetteville\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cordele\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Belle Glade\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Paris\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Key West\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Miami Lakes\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Reidsville\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hopkinsville\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Chattanooga\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Maysville\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Aiken\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greenville\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Covington\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Plantation\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Quincy\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Talladega\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Washington\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Thomasville\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Roanoke Rapids\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Maryville\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rocky Mount\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tullahoma\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Orangeburg\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Moss Point\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kosciusko\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Panama City\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greenwood\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Gainesville\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Georgetown\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tifton\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"New Bern\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Winter Haven\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tallahassee\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Asheboro\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Miami\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Miami Beach\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Nashville\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Morrow\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Albany\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Forest\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"North Charleston\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Vidalia\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Starkville\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Laurel\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Nicholasville\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Clarksville\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Selmer\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Anderson\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Alpharetta\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mauldin\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Jackson\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lexington\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"New Port Richey\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Villa Rica\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Philadelphia\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Auburn\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Atlanta\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Clinton\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Charleston\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Louisville\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Albemarle\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Jackson\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Griffin\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pikeville\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Milledgeville\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bennettsville\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Dublin\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Augusta\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Corinth\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Franklin\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"LaGrange\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"McComb\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lake City\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lakeland\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pembroke Pines\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Ocala\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Port Saint Lucie\", \"positionLocationState\": \"Florida\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Decatur\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Myrtle Beach\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Columbia\", \"positionLocationState\": \"Tennessee\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mayfield\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Greenville\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Anniston\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Frankfort\", \"positionLocationState\": \"Kentucky\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Grenada\", \"positionLocationState\": \"Mississippi\", \"positionLocationCountry\": \"United States\"}] (11621 unique combinations)",
-      "completeness_percent": 87,
-      "completeness_class": "warning",
-      "unique_count": 11621
+      "field_type": "String",
+      "examples": "No data",
+      "completeness_percent": 0,
+      "completeness_class": "poor",
+      "unique_count": 0
     },
     {
       "field_name": "agencyLevel",
-      "field_type": "Integer",
-      "examples": "1, 2",
+      "field_type": "Number",
+      "examples": "2.0, 1.0",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 2
@@ -141,10 +148,10 @@
     {
       "field_name": "agencyLevelSort",
       "field_type": "String",
-      "examples": "Department of Commerce\\Economic Development Administration, Department of Defense\\Missile Defense Agency, Department of Housing and Urban Development\\Office of the Chief Financial Officer, General Services Administration\\Office of the Chief Financial Officer (462 unique)",
-      "completeness_percent": 99,
+      "examples": "Department of the Interior\\Office of the Secretary of the Interior, Department of Transportation\\Federal Highway Administration, Commission of Fine Arts, Department of Homeland Security\\Federal Law Enforcement Training Centers (513 unique)",
+      "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 462
+      "unique_count": 513
     },
     {
       "field_name": "announcementClosingTypeCode",
@@ -165,26 +172,18 @@
     {
       "field_name": "announcementNumber",
       "field_type": "String",
-      "examples": "12831353-SEA-ST-25, 26-CBPK-12843021, 42-ARTE-895394-12756434-CC, 9P-AFPC-12776909-E80125-ATS (166825 unique)",
+      "examples": "HSJT-26-12907523-DHA, 9Z-AFPC-13049011-005688-DPW, CBTA-13079424-26-AR, CAZP-13127780-27-CV (261184 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 166825
+      "unique_count": 261184
     },
     {
       "field_name": "appointmentType",
       "field_type": "String",
-      "examples": "Agency Employees Only, Summer, Internships, Recent graduates (13 unique)",
+      "examples": "ICTAP Only, Temporary promotion, Telework, Temporary (14 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 13
-    },
-    {
-      "field_name": "backfilled",
-      "field_type": "String",
-      "examples": "True",
-      "completeness_percent": 7,
-      "completeness_class": "poor",
-      "unique_count": 1
+      "unique_count": 14
     },
     {
       "field_name": "disableApplyOnline",
@@ -205,143 +204,143 @@
     {
       "field_name": "hiringAgencyCode",
       "field_type": "String",
-      "examples": "HUJJ, DD26, DD65, AG03 (444 unique)",
+      "examples": "ARCB, HE32, RH00, AU00 (494 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 444
+      "unique_count": 494
     },
     {
       "field_name": "hiringAgencyName",
       "field_type": "String",
-      "examples": "U.S. Army Test and Evaluation Command, Office of Surface Mining Reclamation and Enforcement, Office of the Secretary of Agriculture, Space Training and Readiness Command (432 unique)",
+      "examples": "Pentagon Force Protection Agency, Consumer Financial Protection Bureau, Mine Safety and Health Administration, Agriculture, Office of the Chief Financial Officer (474 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
-      "unique_count": 432
+      "unique_count": 474
     },
     {
       "field_name": "hiringDepartmentCode",
       "field_type": "String",
-      "examples": "5L, QQ, IN, RR (95 unique)",
+      "examples": "BG, SE, BD, TW (111 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 95
+      "unique_count": 111
     },
     {
       "field_name": "hiringDepartmentName",
       "field_type": "String",
-      "examples": "General Services Administration, Department of Housing and Urban Development, Department of the Interior, Court Services and Offender Supervision Agency for DC (26 unique)",
-      "completeness_percent": 99,
+      "examples": "Court Services and Offender Supervision Agency for DC, Executive Office of the President, Department of Justice, Department of the Air Force (26 unique)",
+      "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 26
     },
     {
       "field_name": "hiringSubelementName",
       "field_type": "String",
-      "examples": "MS CSMS 2, U.S. Army Evaluation Center, ENTERPRISE SOLUTIONS AND STANDARDS (JJFKCD), South Texas Veterans Healthcare System (STVHCS) -  North West San Antonio VA Clinic (27131 unique)",
-      "completeness_percent": 73,
+      "examples": "WATER RESOURCES DIVISION, SURVEY PARTY UNIT, Fraud Detection and National Security Directorate, HQFDNS Fraud Division, AVS, Aircraft Certification Service (AIR), Executive Office (AIR-10), Medicare Drug Benefit and C&D Data Group (43002 unique)",
+      "completeness_percent": 72,
       "completeness_class": "warning",
-      "unique_count": 27131
+      "unique_count": 43002
     },
     {
       "field_name": "hiringpaths",
       "field_type": "JSON Array",
-      "examples": "[{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}], [{\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Special authorities\"}], [{\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}], [{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Individuals with disabilities\"}] (666 unique)",
-      "completeness_percent": 13,
-      "completeness_class": "poor",
-      "unique_count": 666
+      "examples": "[{\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Special authorities\"}], [{\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Individuals with disabilities\"}], [{\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Individuals with disabilities\"}], [{\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}] (19715 unique)",
+      "completeness_percent": 100,
+      "completeness_class": "good",
+      "unique_count": 19715
     },
     {
       "field_name": "inserted_at",
       "field_type": "String",
-      "examples": "2025-09-19T23:15:07.733965, 2025-09-19T23:16:42.141656, 2025-09-19T23:05:43.717893, 2025-09-19T23:25:49.541792 (161981 unique)",
+      "examples": "2026-12-21T17:11:11.678811, 2026-06-29T04:42:19.688028, 2026-06-29T04:37:45.366759, 2026-10-05T16:22:58.871483 (262409 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 161981
+      "unique_count": 262409
     },
     {
       "field_name": "jobcategories",
       "field_type": "JSON Array",
-      "examples": "[{\"series\": \"5803\"}], [{\"series\": \"0673\"}], [{\"series\": \"1640\"}, {\"series\": \"2001\"}], [{\"series\": \"0801\"}, {\"series\": \"1301\"}, {\"series\": \"1550\"}] (565 unique)",
-      "completeness_percent": 13,
-      "completeness_class": "poor",
-      "unique_count": 565
+      "examples": "[{\"series\": \"0665\"}], [{\"series\": \"0401\"}, {\"series\": \"1015\"}, {\"series\": \"0193\"}, {\"series\": \"0170\"}], [{\"series\": \"1210\"}], [{\"series\": \"0830\"}, {\"series\": \"0893\"}, {\"series\": \"0861\"}, {\"series\": \"0854\"}, {\"series\": \"0850\"}, {\"series\": \"0801\"}, {\"series\": \"0855\"}, {\"series\": \"0806\"}] (2232 unique)",
+      "completeness_percent": 100,
+      "completeness_class": "good",
+      "unique_count": 2232
     },
     {
       "field_name": "last_seen",
       "field_type": "String",
-      "examples": "2025-09-19T23:22:17.713394, 2025-09-19T23:47:00.325713, 2025-09-19T23:13:38.380606, 2025-09-19T23:25:49.550477 (110881 unique)",
+      "examples": "2026-06-29T04:36:29.645610, 2026-06-29T04:39:32.372364, 2026-12-22T15:20:24.573236, 2026-06-29T04:37:22.693234 (163611 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 110881
+      "unique_count": 163611
     },
     {
       "field_name": "maximumGrade",
       "field_type": "String",
-      "examples": "JI, 26, LI, AQ (117 unique)",
-      "completeness_percent": 100,
-      "completeness_class": "good",
-      "unique_count": 117
-    },
-    {
-      "field_name": "maximumSalary",
-      "field_type": "Number",
-      "examples": "$0, $96,116, $500,000 (range: $0-$500,000) (13636 unique)",
-      "completeness_percent": 100,
-      "completeness_class": "good",
-      "unique_count": 13636
-    },
-    {
-      "field_name": "minimumGrade",
-      "field_type": "String",
-      "examples": "8, 39, 38, ED (116 unique)",
+      "examples": "XX, 14, AH, ED (116 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 116
     },
     {
-      "field_name": "minimumSalary",
+      "field_name": "maximumSalary",
       "field_type": "Number",
-      "examples": "$0, $67,297, $450,000 (range: $0-$450,000) (13448 unique)",
+      "examples": "$0, $105,800, $500,000 (range: $0-$500,000) (15156 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 13448
+      "unique_count": 15156
+    },
+    {
+      "field_name": "minimumGrade",
+      "field_type": "String",
+      "examples": "43, J, 16, HH (118 unique)",
+      "completeness_percent": 100,
+      "completeness_class": "good",
+      "unique_count": 118
+    },
+    {
+      "field_name": "minimumSalary",
+      "field_type": "Number",
+      "examples": "$0, $74,678, $400,000 (range: $0-$400,000) (14955 unique)",
+      "completeness_percent": 100,
+      "completeness_class": "good",
+      "unique_count": 14955
     },
     {
       "field_name": "payScale",
       "field_type": "String",
-      "examples": "PT, NH, CM, SR (163 unique)",
+      "examples": "WJ, WB, ZS, XH (174 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 163
+      "unique_count": 174
     },
     {
       "field_name": "positionCloseDate",
       "field_type": "String",
-      "examples": "2026-10-31, 2025-01-13, 2025-01-07, 2025-04-26 (653 unique)",
+      "examples": "2026-10-05, 2026-01-19, 2026-03-13, 2027-11-12 (664 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 653
+      "unique_count": 664
     },
     {
       "field_name": "positionExpireDate",
       "field_type": "String",
-      "examples": "2025-07-06, 2026-03-18, 2025-07-10, 2024-04-16 (586 unique)",
-      "completeness_percent": 11,
+      "examples": "2026-07-27, 2026-05-14, 2026-04-05, 2026-01-18 (372 unique)",
+      "completeness_percent": 8,
       "completeness_class": "poor",
-      "unique_count": 586
+      "unique_count": 372
     },
     {
       "field_name": "positionOpenDate",
       "field_type": "String",
-      "examples": "2025-12-06, 2025-01-05, 2025-12-03, 2025-08-29 (363 unique)",
+      "examples": "2026-05-01, 2026-12-21, 2026-01-04, 2026-03-28 (364 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 363
+      "unique_count": 364
     },
     {
       "field_name": "positionOpeningStatus",
       "field_type": "String",
-      "examples": "Candidate selected, Applications under review, Job canceled, Job closed (5 unique)",
+      "examples": "Job canceled, Applications under review, Accepting applications, Candidate selected (5 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 5
@@ -349,34 +348,34 @@
     {
       "field_name": "positionTitle",
       "field_type": "String",
-      "examples": "Quality Registered Nurse, Superintendent, Food Service Worker (FULL-TIME), Materials Examiner and Identifier (Sorting & Classifying) NA-06 (44481 unique)",
+      "examples": "Licensed Practical Nurse- Speciality Primary Care, Medical Instrument Technician (Diagnostic Ultrasound) - Recruitment/Relocation Incentive, Director, Resources, Policy, and Programs, SEXUAL ASSAULT/SEXUAL HARASSMENT PREVENTION AND RESPONSE SPECIALIST-DIRECT HIRE AUTHORITY (65353 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 44481
+      "unique_count": 65353
     },
     {
       "field_name": "positionlocations",
       "field_type": "JSON Array",
-      "examples": "[{\"positionLocationCity\": \"Garland\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Amado\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Mobile\", \"positionLocationState\": \"Alabama\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Casper\", \"positionLocationState\": \"Wyoming\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cody\", \"positionLocationState\": \"Wyoming\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kemmerer\", \"positionLocationState\": \"Wyoming\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pinedale\", \"positionLocationState\": \"Wyoming\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rock Springs\", \"positionLocationState\": \"Wyoming\", \"positionLocationCountry\": \"United States\"}] (3070 unique)",
-      "completeness_percent": 13,
-      "completeness_class": "poor",
-      "unique_count": 3070
+      "examples": "[{\"positionLocationCity\": \"Kansas City\", \"positionLocationState\": \"Missouri\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Des Plaines\", \"positionLocationState\": \"Illinois\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Des Moines\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hapeville\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lakewood\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Worth\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Westbury\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wichita\", \"positionLocationState\": \"Kansas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Burlington\", \"positionLocationState\": \"Massachusetts\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Phoenix\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Coolidge\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Clayton\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Dover AFB\", \"positionLocationState\": \"Delaware\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lakehurst\", \"positionLocationState\": \"New Jersey\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"McGuire AFB\", \"positionLocationState\": \"New Jersey\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Hamilton\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Carlisle Barracks\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}] (20882 unique)",
+      "completeness_percent": 100,
+      "completeness_class": "good",
+      "unique_count": 20882
     },
     {
       "field_name": "priorListings",
       "field_type": "JSON Array",
-      "examples": "[{\"positionOpenDate\": \"2025-10-01\", \"positionCloseDate\": \"2026-03-31\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"NC7X-25-12808114-EX-S\", \"positionTitle\": \"Substitute\"}], [{\"positionOpenDate\": \"2025-11-05\", \"positionCloseDate\": \"2025-11-19\", \"positionOpeningStatus\": \"Job closed\", \"announcementNumber\": \"75106\", \"positionTitle\": \"ADMINISTRATIVE ASSISTANT (FOOD & BEVERAGE OFFICE), NF-02/RFT, CAMP FOSTER\"}], [{\"positionOpenDate\": \"2025-11-01\", \"positionCloseDate\": \"2025-11-07\", \"positionOpeningStatus\": \"Job canceled\", \"announcementNumber\": \"HSJT-26-12825720-DHA\", \"positionTitle\": \"Dental Assistant\"}], [{\"positionOpenDate\": \"2024-12-17\", \"positionCloseDate\": \"2025-04-30\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"IHS-25-GP-12643161-DH\", \"positionTitle\": \"Licensed Practical Nurse (Outpatient)\"}] (307 unique)",
+      "examples": "[{\"positionOpenDate\": \"2026-11-04\", \"positionCloseDate\": \"2026-11-20\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"IHS-27-GA-13104694-ESEP/MP\", \"positionTitle\": \"Dental Assistant (EF)\"}], [{\"positionOpenDate\": \"2026-09-18\", \"positionCloseDate\": \"2026-10-02\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"PEN 26-13065027\", \"positionTitle\": \"Maintenance Worker\"}], [{\"positionOpenDate\": \"2026-09-15\", \"positionCloseDate\": \"2026-09-30\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"26-7NFSWS221882\", \"positionTitle\": \"Animal Caretaker\"}], [{\"positionOpenDate\": \"2026-09-18\", \"positionCloseDate\": \"2027-04-23\", \"positionOpeningStatus\": \"Accepting applications\", \"announcementNumber\": \"26-GAM-12941711-AUSA\", \"positionTitle\": \"Assistant United States Attorney (Criminal)\"}] (1066 unique)",
       "completeness_percent": 0,
       "completeness_class": "poor",
-      "unique_count": 307
+      "unique_count": 1066
     },
     {
       "field_name": "promotionPotential",
       "field_type": "String",
-      "examples": "13, 6, 23, PB3 (77 unique)",
+      "examples": "9, 3, 19, 05 (91 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 77
+      "unique_count": 91
     },
     {
       "field_name": "relocationExpensesReimbursed",
@@ -389,7 +388,7 @@
     {
       "field_name": "salaryType",
       "field_type": "String",
-      "examples": "Per Year, Per Hour, Per Day, Without Compensation (10 unique)",
+      "examples": "Fee Basis, Per Year, Per Hour, Per Day (10 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 10
@@ -397,7 +396,7 @@
     {
       "field_name": "securityClearance",
       "field_type": "String",
-      "examples": "Not Required, Top Secret, Other, L Access Authorization (8 unique)",
+      "examples": "Not Required, Secret, Other, Q Access Authorization (8 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 8
@@ -413,7 +412,7 @@
     {
       "field_name": "serviceType",
       "field_type": "String",
-      "examples": "Competitive, Excepted, Senior Executive",
+      "examples": "Excepted, Competitive, Senior Executive",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 3
@@ -437,42 +436,42 @@
     {
       "field_name": "totalOpenings",
       "field_type": "String",
-      "examples": "33, 84, 05, 79 (90 unique)",
-      "completeness_percent": 89,
+      "examples": "29, 48, 34, 100 (97 unique)",
+      "completeness_percent": 92,
       "completeness_class": "warning",
-      "unique_count": 90
+      "unique_count": 97
     },
     {
       "field_name": "travelRequirement",
       "field_type": "String",
-      "examples": "Not required, 25% or less, Occasional travel, 76% or greater (6 unique)",
-      "completeness_percent": 100,
+      "examples": "Not required, Occasional travel, 25% or less, 50% or less (6 unique)",
+      "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 6
     },
     {
       "field_name": "usajobsControlNumber",
       "field_type": "Integer",
-      "examples": "555897900, 768200900, 770635000 (168189 unique)",
+      "examples": "847434900, 852419700, 852524400 (262586 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 168189
+      "unique_count": 262586
     },
     {
       "field_name": "usajobs_control_number",
       "field_type": "String",
-      "examples": "555897900, 768200900, 770635000 (161961 unique)",
-      "completeness_percent": 96,
+      "examples": "847434900, 852419700, 852524400 (262331 unique)",
+      "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 161961
+      "unique_count": 262331
     },
     {
       "field_name": "vendor",
       "field_type": "String",
-      "examples": "USASTAFFING, Monster - Hiring Management, CSOD, FAA - SWIFT (8 unique)",
+      "examples": "USASTAFFING, CSOD, Monster - Hiring Management, FAA - SWIFT (7 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 8
+      "unique_count": 7
     },
     {
       "field_name": "whoMayApply",
@@ -485,7 +484,7 @@
     {
       "field_name": "workSchedule",
       "field_type": "String",
-      "examples": "Full-time, Multiple Schedules, Intermittent, Part-time (6 unique)",
+      "examples": "Multiple Schedules, Full-time, Intermittent, Part-time (6 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 6
