@@ -4,7 +4,7 @@
 
 **This is not an official USAJobs project.**
 
-**3,311,983 job announcements from 2013-2027 via the Historical + Current APIs**
+**3,312,023 job announcements from 2013-2027 via the Historical + Current APIs**
 
 ## Getting the Data
 
@@ -106,8 +106,8 @@ with closing dates years after the opening dates.
 | 2023 | 454,645 | 434,521 |
 | 2024 | 367,079 | 352,261 |
 | 2025 | 168,516 | 161,154 |
-| 2026 | 262,927 | 252,872 |
-| 2027 | 139 | 139 |
+| 2026 | 262,930 | 252,871 |
+| 2027 | 176 | 176 |
 
 Counts are distinct announcements, deduplicated by `usajobsControlNumber`
 across both APIs. An announcement is not a position (one can fill several
