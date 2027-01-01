@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T02:26:51.382377",
-  "total_jobs": 3311983,
+  "generated_at": "2027-01-01T16:11:51.572105",
+  "total_jobs": 3312023,
   "total_fields": 47,
   "field_year": 2026,
   "file_size": "1.1GB",
@@ -99,16 +99,16 @@
     },
     {
       "year": 2026,
-      "total_jobs": 262927,
-      "jobs_opened": 262927,
-      "jobs_closed": 252872,
+      "total_jobs": 262930,
+      "jobs_opened": 262930,
+      "jobs_closed": 252871,
       "coverage": "\u2705 Complete year"
     },
     {
       "year": 2027,
-      "total_jobs": 139,
-      "jobs_opened": 139,
-      "jobs_closed": 139,
+      "total_jobs": 176,
+      "jobs_opened": 176,
+      "jobs_closed": 176,
       "coverage": "Current through January 01, 2027"
     }
   ],
@@ -148,7 +148,7 @@
     {
       "field_name": "agencyLevelSort",
       "field_type": "String",
-      "examples": "Department of the Interior\\Office of the Secretary of the Interior, Department of Transportation\\Federal Highway Administration, Commission of Fine Arts, Department of Homeland Security\\Federal Law Enforcement Training Centers (513 unique)",
+      "examples": "Department of the Air Force\\Air Education and Training Command, Department of the Air Force\\Air Force Elements NORAD, Executive Office of the President\\Office of the U.S. Trade Representative, Department of Agriculture\\Food Safety and Inspection Service (513 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 513
@@ -172,15 +172,15 @@
     {
       "field_name": "announcementNumber",
       "field_type": "String",
-      "examples": "HSJT-26-12907523-DHA, 9Z-AFPC-13049011-005688-DPW, CBTA-13079424-26-AR, CAZP-13127780-27-CV (261184 unique)",
+      "examples": "26-DE-12907145-DEU, AEA-ARP-26-JAD-99239, CBSU-12874163-26-VS, CARZ-12877858-26-EAE (261520 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 261184
+      "unique_count": 261520
     },
     {
       "field_name": "appointmentType",
       "field_type": "String",
-      "examples": "ICTAP Only, Temporary promotion, Telework, Temporary (14 unique)",
+      "examples": "Recent graduates, Detail, Term, Agency Employees Only (14 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 14
@@ -204,7 +204,7 @@
     {
       "field_name": "hiringAgencyCode",
       "field_type": "String",
-      "examples": "ARCB, HE32, RH00, AU00 (494 unique)",
+      "examples": "AF2T, CM53, DLAA, LG00 (494 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 494
@@ -212,7 +212,7 @@
     {
       "field_name": "hiringAgencyName",
       "field_type": "String",
-      "examples": "Pentagon Force Protection Agency, Consumer Financial Protection Bureau, Mine Safety and Health Administration, Agriculture, Office of the Chief Financial Officer (474 unique)",
+      "examples": "United States Army Europe and Africa, Seventh Army Training Command, Office of the Director of National Intelligence, Naval Intelligence Activity (474 unique)",
       "completeness_percent": 99,
       "completeness_class": "good",
       "unique_count": 474
@@ -220,7 +220,7 @@
     {
       "field_name": "hiringDepartmentCode",
       "field_type": "String",
-      "examples": "BG, SE, BD, TW (111 unique)",
+      "examples": "FD, FI, TD, GC (111 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 111
@@ -228,7 +228,7 @@
     {
       "field_name": "hiringDepartmentName",
       "field_type": "String",
-      "examples": "Court Services and Offender Supervision Agency for DC, Executive Office of the President, Department of Justice, Department of the Air Force (26 unique)",
+      "examples": "Judicial Branch, Department of Labor, Department of Health and Human Services, Department of Education (26 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 26
@@ -236,47 +236,47 @@
     {
       "field_name": "hiringSubelementName",
       "field_type": "String",
-      "examples": "WATER RESOURCES DIVISION, SURVEY PARTY UNIT, Fraud Detection and National Security Directorate, HQFDNS Fraud Division, AVS, Aircraft Certification Service (AIR), Executive Office (AIR-10), Medicare Drug Benefit and C&D Data Group (43002 unique)",
+      "examples": "Labor Racketeering and Fraud - Investigative Operations, Veterans Health Administration, Supply Chain Management Service, AFPC, Civilian Talent Readiness Directorate (DPZCU), DHS/USCG, Deputy Comdt for Mission Supp, Dir of Operational Log, Base, Facilities Engineering Dep (43036 unique)",
       "completeness_percent": 72,
       "completeness_class": "warning",
-      "unique_count": 43002
+      "unique_count": 43036
     },
     {
       "field_name": "hiringpaths",
       "field_type": "JSON Array",
-      "examples": "[{\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Special authorities\"}], [{\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Individuals with disabilities\"}], [{\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Individuals with disabilities\"}], [{\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Family of overseas employees\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}] (19715 unique)",
+      "examples": "[{\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}], [{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"National Guard and reserves\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}], [{\"hiringPath\": \"Veterans\"}, {\"hiringPath\": \"Military spouses\"}, {\"hiringPath\": \"Peace Corps & AmeriCorps Vista\"}, {\"hiringPath\": \"Individuals with disabilities\"}, {\"hiringPath\": \"Land and base management\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Special authorities\"}, {\"hiringPath\": \"Career transition (CTAP, ICTAP, RPL)\"}], [{\"hiringPath\": \"The public\"}, {\"hiringPath\": \"Federal employees - Competitive service\"}, {\"hiringPath\": \"Federal employees - Excepted service\"}, {\"hiringPath\": \"Internal to an agency\"}, {\"hiringPath\": \"Veterans\"}] (19745 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 19715
+      "unique_count": 19745
     },
     {
       "field_name": "inserted_at",
       "field_type": "String",
-      "examples": "2026-12-21T17:11:11.678811, 2026-06-29T04:42:19.688028, 2026-06-29T04:37:45.366759, 2026-10-05T16:22:58.871483 (262409 unique)",
+      "examples": "2026-11-02T19:05:39.928191, 2026-07-09T08:14:32.887974, 2026-06-29T04:43:44.057021, 2026-11-28T16:25:34.340742 (262748 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 262409
+      "unique_count": 262748
     },
     {
       "field_name": "jobcategories",
       "field_type": "JSON Array",
-      "examples": "[{\"series\": \"0665\"}], [{\"series\": \"0401\"}, {\"series\": \"1015\"}, {\"series\": \"0193\"}, {\"series\": \"0170\"}], [{\"series\": \"1210\"}], [{\"series\": \"0830\"}, {\"series\": \"0893\"}, {\"series\": \"0861\"}, {\"series\": \"0854\"}, {\"series\": \"0850\"}, {\"series\": \"0801\"}, {\"series\": \"0855\"}, {\"series\": \"0806\"}] (2232 unique)",
+      "examples": "[{\"series\": \"0602\"}, {\"series\": \"0603\"}, {\"series\": \"0610\"}], [{\"series\": \"3111\"}], [{\"series\": \"0801\"}, {\"series\": \"0830\"}, {\"series\": \"0855\"}, {\"series\": \"1515\"}, {\"series\": \"1520\"}], [{\"series\": \"0343\"}, {\"series\": \"0802\"}, {\"series\": \"0110\"}, {\"series\": \"0180\"}, {\"series\": \"0203\"}, {\"series\": \"0260\"}, {\"series\": \"1071\"}, {\"series\": \"1035\"}, {\"series\": \"0880\"}, {\"series\": \"0904\"}, {\"series\": \"0303\"}, {\"series\": \"0561\"}, {\"series\": \"1082\"}, {\"series\": \"0510\"}, {\"series\": \"0881\"}, {\"series\": \"0391\"}, {\"series\": \"0986\"}, {\"series\": \"0080\"}, {\"series\": \"1410\"}, {\"series\": \"1170\"}, {\"series\": \"0560\"}, {\"series\": \"1515\"}, {\"series\": \"1102\"}, {\"series\": \"1550\"}, {\"series\": \"0305\"}, {\"series\": \"1701\"}, {\"series\": \"1831\"}, {\"series\": \"0501\"}, {\"series\": \"1001\"}, {\"series\": \"1160\"}, {\"series\": \"1501\"}, {\"series\": \"0950\"}, {\"series\": \"0905\"}, {\"series\": \"1520\"}, {\"series\": \"2003\"}, {\"series\": \"0342\"}, {\"series\": \"0301\"}, {\"series\": \"0201\"}, {\"series\": \"2210\"}, {\"series\": \"0318\"}, {\"series\": \"0896\"}, {\"series\": \"1530\"}, {\"series\": \"0808\"}, {\"series\": \"0511\"}, {\"series\": \"1811\"}, {\"series\": \"1560\"}, {\"series\": \"1801\"}, {\"series\": \"0308\"}] (2233 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 2232
+      "unique_count": 2233
     },
     {
       "field_name": "last_seen",
       "field_type": "String",
-      "examples": "2026-06-29T04:36:29.645610, 2026-06-29T04:39:32.372364, 2026-12-22T15:20:24.573236, 2026-06-29T04:37:22.693234 (163611 unique)",
+      "examples": "2026-06-29T04:36:29.626579, 2026-06-29T04:39:55.024153, 2026-06-29T04:36:29.640671, 2026-10-16T14:35:41.537660 (163950 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 163611
+      "unique_count": 163950
     },
     {
       "field_name": "maximumGrade",
       "field_type": "String",
-      "examples": "XX, 14, AH, ED (116 unique)",
+      "examples": "53, JL, ES, 31 (116 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 116
@@ -284,15 +284,15 @@
     {
       "field_name": "maximumSalary",
       "field_type": "Number",
-      "examples": "$0, $105,800, $500,000 (range: $0-$500,000) (15156 unique)",
+      "examples": "$0, $105,735, $500,000 (range: $0-$500,000) (15164 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 15156
+      "unique_count": 15164
     },
     {
       "field_name": "minimumGrade",
       "field_type": "String",
-      "examples": "43, J, 16, HH (118 unique)",
+      "examples": "DL, FL, HH, 81 (118 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 118
@@ -300,15 +300,15 @@
     {
       "field_name": "minimumSalary",
       "field_type": "Number",
-      "examples": "$0, $74,678, $400,000 (range: $0-$400,000) (14955 unique)",
+      "examples": "$0, $74,678, $400,000 (range: $0-$400,000) (14956 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 14955
+      "unique_count": 14956
     },
     {
       "field_name": "payScale",
       "field_type": "String",
-      "examples": "WJ, WB, ZS, XH (174 unique)",
+      "examples": "VC, XE, CR, WB (174 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 174
@@ -316,26 +316,26 @@
     {
       "field_name": "positionCloseDate",
       "field_type": "String",
-      "examples": "2026-10-05, 2026-01-19, 2026-03-13, 2027-11-12 (664 unique)",
+      "examples": "2027-10-07, 2026-07-31, 2026-08-10, 2027-06-27 (665 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 664
+      "unique_count": 665
     },
     {
       "field_name": "positionExpireDate",
       "field_type": "String",
-      "examples": "2026-07-27, 2026-05-14, 2026-04-05, 2026-01-18 (372 unique)",
+      "examples": "2026-12-18, 2026-12-20, 2026-07-12, 2026-11-02 (373 unique)",
       "completeness_percent": 8,
       "completeness_class": "poor",
-      "unique_count": 372
+      "unique_count": 373
     },
     {
       "field_name": "positionOpenDate",
       "field_type": "String",
-      "examples": "2026-05-01, 2026-12-21, 2026-01-04, 2026-03-28 (364 unique)",
+      "examples": "2026-09-25, 2026-06-15, 2026-06-08, 2026-01-05 (365 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 364
+      "unique_count": 365
     },
     {
       "field_name": "positionOpeningStatus",
@@ -348,31 +348,31 @@
     {
       "field_name": "positionTitle",
       "field_type": "String",
-      "examples": "Licensed Practical Nurse- Speciality Primary Care, Medical Instrument Technician (Diagnostic Ultrasound) - Recruitment/Relocation Incentive, Director, Resources, Policy, and Programs, SEXUAL ASSAULT/SEXUAL HARASSMENT PREVENTION AND RESPONSE SPECIALIST-DIRECT HIRE AUTHORITY (65353 unique)",
+      "examples": "Lock and Security Specialist (Assistant Locksmith), Training Coordinator, Regulatory Policy Analyst, DIRECT HIRE - Aviation Safety Inspector Airworthiness (65422 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 65353
+      "unique_count": 65422
     },
     {
       "field_name": "positionlocations",
       "field_type": "JSON Array",
-      "examples": "[{\"positionLocationCity\": \"Kansas City\", \"positionLocationState\": \"Missouri\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Des Plaines\", \"positionLocationState\": \"Illinois\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Des Moines\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hapeville\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lakewood\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Worth\", \"positionLocationState\": \"Texas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Westbury\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wichita\", \"positionLocationState\": \"Kansas\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Burlington\", \"positionLocationState\": \"Massachusetts\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Phoenix\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Coolidge\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Clayton\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Dover AFB\", \"positionLocationState\": \"Delaware\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lakehurst\", \"positionLocationState\": \"New Jersey\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"McGuire AFB\", \"positionLocationState\": \"New Jersey\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Hamilton\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Carlisle Barracks\", \"positionLocationState\": \"Pennsylvania\", \"positionLocationCountry\": \"United States\"}] (20882 unique)",
+      "examples": "[{\"positionLocationCity\": \"Montpelier\", \"positionLocationState\": \"Vermont\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Kansas City\", \"positionLocationState\": \"Missouri\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Chamblee\", \"positionLocationState\": \"Georgia\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Wapato\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kayenta\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Winterhaven\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Hall\", \"positionLocationState\": \"Idaho\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Supai\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"White Swan\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Parker\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hemet\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Towaoc\", \"positionLocationState\": \"Colorado\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Providence Forge\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Indian Neck\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Riverside\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Nespelem\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Inscription House\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Forks\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Whiteriver\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Davis\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Charles City\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Aylett\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Phoenix\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wellpinit\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tsaile\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"McNary\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sacaton\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Peach Springs\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pinon\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Red Mesa\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Richmond\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cibecue\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Suffolk\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Toppenish\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Auburn\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Madison Heights\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Chinle\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Duchesne\", \"positionLocationState\": \"Utah\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Camp Verde\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Maricopa\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Spokane\", \"positionLocationState\": \"Washington\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Polacca\", \"positionLocationState\": \"Arizona\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Havasu Lake\", \"positionLocationState\": \"California\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Belcourt\", \"positionLocationState\": \"North Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lame Deer\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Acoma\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bernalillo\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lodge Grass\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Santa Ana Pueblo\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Santa Fe\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Warm Springs\", \"positionLocationState\": \"Oregon\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wadsworth\", \"positionLocationState\": \"Nevada\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Ogema\", \"positionLocationState\": \"Minnesota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Martin\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cherokee\", \"positionLocationState\": \"North Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Gallup\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Thoreau\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wakpala\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Winnebago\", \"positionLocationState\": \"Nebraska\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Ponemah\", \"positionLocationState\": \"Minnesota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Manlius\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Ponsford\", \"positionLocationState\": \"Minnesota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Crow Agency\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Poplar\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Eagle Butte\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mescalero\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pine Ridge\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rosebud\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Albuquerque\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Zuni\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bloomfield\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lockport\", \"positionLocationState\": \"New York\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Anadarko\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cochiti Pueblo\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lawton\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Espanola\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Salem\", \"positionLocationState\": \"Oregon\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Clinton\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Heart Butte\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wolf Point\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Zia Indian Reservation\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Taos\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Carnegie\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Crownpoint\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"San Felipe Pueblo\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Elko\", \"positionLocationState\": \"Nevada\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Lower Brule\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Harlem\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Toadlena\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Manderson\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wewoka\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cass Lake\", \"positionLocationState\": \"Minnesota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Browning\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Red Lake\", \"positionLocationState\": \"Minnesota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Naytahwaush\", \"positionLocationState\": \"Minnesota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wagner\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Tohatchi\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sanostee\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"El Reno\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Thompson\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Fort Yates\", \"positionLocationState\": \"North Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Wanblee\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cuba\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Kyle\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Shiprock\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mobridge\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Sisseton\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Dulce\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Hays\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Cannon Ball\", \"positionLocationState\": \"North Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pryor\", \"positionLocationState\": \"Montana\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"San Fidel\", \"positionLocationState\": \"New Mexico\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Watonga\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Bullhead\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Pawnee\", \"positionLocationState\": \"Oklahoma\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"McLaughlin\", \"positionLocationState\": \"South Dakota\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Mashpee\", \"positionLocationState\": \"Massachusetts\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Rock Hill\", \"positionLocationState\": \"South Carolina\", \"positionLocationCountry\": \"United States\"}, {\"positionLocationCity\": \"Moapa\", \"positionLocationState\": \"Nevada\", \"positionLocationCountry\": \"United States\"}], [{\"positionLocationCity\": \"Naval Air Station Oceana\", \"positionLocationState\": \"Virginia\", \"positionLocationCountry\": \"United States\"}] (20893 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 20882
+      "unique_count": 20893
     },
     {
       "field_name": "priorListings",
       "field_type": "JSON Array",
-      "examples": "[{\"positionOpenDate\": \"2026-11-04\", \"positionCloseDate\": \"2026-11-20\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"IHS-27-GA-13104694-ESEP/MP\", \"positionTitle\": \"Dental Assistant (EF)\"}], [{\"positionOpenDate\": \"2026-09-18\", \"positionCloseDate\": \"2026-10-02\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"PEN 26-13065027\", \"positionTitle\": \"Maintenance Worker\"}], [{\"positionOpenDate\": \"2026-09-15\", \"positionCloseDate\": \"2026-09-30\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"26-7NFSWS221882\", \"positionTitle\": \"Animal Caretaker\"}], [{\"positionOpenDate\": \"2026-09-18\", \"positionCloseDate\": \"2027-04-23\", \"positionOpeningStatus\": \"Accepting applications\", \"announcementNumber\": \"26-GAM-12941711-AUSA\", \"positionTitle\": \"Assistant United States Attorney (Criminal)\"}] (1066 unique)",
+      "examples": "[{\"positionOpenDate\": \"2026-11-04\", \"positionCloseDate\": \"2026-12-04\", \"positionOpeningStatus\": \"Applications under review\", \"announcementNumber\": \"WA-13108479-AR-27-0042 OUF\", \"positionTitle\": \"SURFACE MAINTENANCE MECHANIC\"}], [{\"positionOpenDate\": \"2026-11-17\", \"positionCloseDate\": \"2026-12-01\", \"positionOpeningStatus\": \"Accepting applications\", \"announcementNumber\": \"26-7NFSYY693966\", \"positionTitle\": \"Child and Youth Program Assistant CY01/02\"}], [{\"positionOpenDate\": \"2026-11-05\", \"positionCloseDate\": \"2026-11-10\", \"positionOpeningStatus\": \"Job closed\", \"announcementNumber\": \"CBTC-13102235-27-ANS\", \"positionTitle\": \"Program Support Assistant\"}], [{\"positionOpenDate\": \"2026-08-07\", \"positionCloseDate\": \"2026-11-27\", \"positionOpeningStatus\": \"Accepting applications\", \"announcementNumber\": \"12959952-RFD-PT\", \"positionTitle\": \"Transportation Security Officer\"}] (1067 unique)",
       "completeness_percent": 0,
       "completeness_class": "poor",
-      "unique_count": 1066
+      "unique_count": 1067
     },
     {
       "field_name": "promotionPotential",
       "field_type": "String",
-      "examples": "9, 3, 19, 05 (91 unique)",
+      "examples": "38, 81, PB4, 28 (91 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
       "unique_count": 91
@@ -436,7 +436,7 @@
     {
       "field_name": "totalOpenings",
       "field_type": "String",
-      "examples": "29, 48, 34, 100 (97 unique)",
+      "examples": "12, 38, 48, 76 (97 unique)",
       "completeness_percent": 92,
       "completeness_class": "warning",
       "unique_count": 97
@@ -452,18 +452,18 @@
     {
       "field_name": "usajobsControlNumber",
       "field_type": "Integer",
-      "examples": "847434900, 852419700, 852524400 (262586 unique)",
+      "examples": "847434900, 852419700, 852524400 (262925 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 262586
+      "unique_count": 262925
     },
     {
       "field_name": "usajobs_control_number",
       "field_type": "String",
-      "examples": "847434900, 852419700, 852524400 (262331 unique)",
+      "examples": "847434900, 852419700, 852524400 (262670 unique)",
       "completeness_percent": 100,
       "completeness_class": "good",
-      "unique_count": 262331
+      "unique_count": 262670
     },
     {
       "field_name": "vendor",
