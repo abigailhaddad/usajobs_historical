@@ -1,10 +1,10 @@
 # USAJobs Data Pipeline
 
-**Data collection last run: 2027-01-01** (updated daily from GitHub Actions)
+**Data collection last run: 2027-01-02** (updated daily from GitHub Actions)
 
 **This is not an official USAJobs project.**
 
-**3,312,023 job announcements from 2013-2027 via the Historical + Current APIs**
+**3,312,044 job announcements from 2013-2027 via the Historical + Current APIs**
 
 ## Getting the Data
 
@@ -106,8 +106,8 @@ with closing dates years after the opening dates.
 | 2023 | 454,645 | 434,521 |
 | 2024 | 367,079 | 352,261 |
 | 2025 | 168,516 | 161,154 |
-| 2026 | 262,930 | 252,871 |
-| 2027 | 176 | 176 |
+| 2026 | 262,929 | 252,871 |
+| 2027 | 198 | 198 |
 
 Counts are distinct announcements, deduplicated by `usajobsControlNumber`
 across both APIs. An announcement is not a position (one can fill several
